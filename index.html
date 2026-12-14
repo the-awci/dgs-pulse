@@ -11,6 +11,7 @@
   <title>DGS PULSE — Kişisel Sınav & Net Koçu</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./assets/emblem.svg" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="./assets/icon-192.png" />
   <style>
     :root {
       --bg-outer: #020504;
@@ -129,12 +130,6 @@
       overflow: hidden;
     }
 
-    .brand-housing img {
-      width: 28px;
-      height: 28px;
-      object-fit: contain;
-    }
-
     .brand-titles {
       display: flex;
       flex-direction: column;
@@ -209,7 +204,6 @@
       font-weight: 800;
     }
 
-    /* Tactile Icon Switch */
     .key-icon-btn {
       width: 38px;
       height: 36px;
@@ -263,7 +257,6 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* 3D Tactile Bento Chassis */
     .bento-card {
       background: linear-gradient(180deg, var(--bg-bento-top) 0%, var(--bg-bento) 100%);
       border: 1px solid var(--bento-border);
@@ -308,7 +301,6 @@
       gap: 7px;
     }
 
-    /* Recessed Hardware Readout Badge */
     .readout-badge {
       font-size: 11px;
       font-weight: 800;
@@ -356,7 +348,6 @@
       width: 100%;
     }
 
-    /* Primary Emerald Keycap */
     .btn-emerald {
       background: linear-gradient(180deg, #34D399 0%, #10B981 55%, #059669 100%);
       color: #021710;
@@ -375,7 +366,6 @@
         inset 0 2px 4px rgba(0, 0, 0, 0.25);
     }
 
-    /* Backlit Emerald Switch Keycap */
     .btn-emerald-key {
       background: linear-gradient(180deg, #13382D 0%, #0A221B 100%);
       color: var(--emerald-bright);
@@ -393,7 +383,6 @@
         inset 0 2px 4px rgba(0, 0, 0, 0.55);
     }
 
-    /* Gold Keycap */
     .btn-gold {
       background: linear-gradient(180deg, #FDE68A 0%, #FBBF24 50%, #D97706 100%);
       color: #1C1102;
@@ -427,7 +416,6 @@
         inset 0 2px 4px rgba(0, 0, 0, 0.55);
     }
 
-    /* Machined Dark Graphite Keycap */
     .btn-ghost {
       background: linear-gradient(180deg, #152D26 0%, #0C1C17 100%);
       color: var(--text-main);
@@ -445,7 +433,6 @@
         inset 0 2px 4px rgba(0, 0, 0, 0.55);
     }
 
-    /* Danger Keycap */
     .btn-danger {
       background: linear-gradient(180deg, #3A121C 0%, #220A10 100%);
       color: var(--rose);
@@ -1192,7 +1179,6 @@
       box-shadow: 0 3px 0 #020806, 0 0 12px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(167, 243, 208, 0.28);
     }
 
-    /* Center Power Orb (Odak) */
     .orb-slot {
       display: flex;
       flex-direction: column;
@@ -1440,11 +1426,10 @@
     <!-- Hardware Bezel Top Header -->
     <header class="top-bar">
       <div class="brand-cluster">
-        <div class="brand-housing">
-          <img src="./assets/emblem.svg" alt="DGS PULSE" onerror="this.style.display='none'; document.getElementById('brandFallbackSvg').style.display='block';" />
-          <svg id="brandFallbackSvg" style="display:none;" width="26" height="26" viewBox="0 0 24 24" fill="rgba(16,185,129,0.22)" stroke="#34D399" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
-            <polyline points="7.5 13 10.5 10 13 13 16.5 9" fill="none" stroke="#FBBF24"></polyline>
+        <div class="brand-housing" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 128 128">
+            <polygon points="64,14 108,39 108,89 64,114 20,89 20,39" fill="rgba(16,185,129,0.24)" stroke="#34D399" stroke-width="6"/>
+            <polyline points="32,70 50,70 59,44 71,86 80,58 96,58" fill="none" stroke="#FBBF24" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
         <div class="brand-titles">
@@ -1498,7 +1483,6 @@
     <main class="main-view">
       <!-- TAB 1: KOMUTA MERKEZİ -->
       <section id="tab-dashboard" class="tab-panel active">
-        <!-- Evolving Rank Crest & XP Bento Module -->
         <div class="bento-card bento-gold">
           <div class="section-header" style="margin-bottom:8px;">
             <span class="section-title" style="color:var(--gold);">
@@ -1519,7 +1503,6 @@
           </div>
         </div>
 
-        <!-- Daily Question Target Gauge + Mechanical Keycaps -->
         <div class="bento-card bento-emerald">
           <div class="section-header">
             <span class="section-title" style="color:var(--emerald-bright);">
@@ -1556,7 +1539,6 @@
           </div>
         </div>
 
-        <!-- 3D KPI Bento Grid -->
         <div class="kpi-grid tabular">
           <div class="kpi-bento">
             <span class="kpi-lbl">SON NET</span>
@@ -1575,7 +1557,6 @@
           </div>
         </div>
 
-        <!-- 28-Day Backlit LED Switch Matrix -->
         <div class="bento-card">
           <div class="section-header">
             <span class="section-title">
@@ -1604,7 +1585,6 @@
           </div>
         </div>
 
-        <!-- Hardware Badge Slots -->
         <div class="bento-card">
           <div class="section-header">
             <span class="section-title">
@@ -1620,7 +1600,7 @@
         </div>
       </section>
 
-      <!-- TAB 2: KONU BİTİRME HARİTASI (138 KONU + AKILLI ARAMA & AKORDEON) -->
+      <!-- TAB 2: KONU BİTİRME HARİTASI -->
       <section id="tab-topics" class="tab-panel">
         <div class="bento-card bento-emerald" style="padding:14px;">
           <div class="section-header" style="margin-bottom:10px;">
@@ -1635,7 +1615,6 @@
             <span class="readout-badge tabular" id="topicsMasteryHeader">%0 Bitti (0/138)</span>
           </div>
 
-          <!-- Instant Search Box -->
           <div class="search-box-wrap" style="margin-bottom:10px;">
             <span class="search-box-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(52,211,153,0.2)" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1652,7 +1631,6 @@
             </button>
           </div>
 
-          <!-- 4-Way Branch Switch Bank -->
           <div class="switch-bank" style="margin-bottom:10px;">
             <button type="button" class="switch-pill active" data-branch-filter="all">Tümü</button>
             <button type="button" class="switch-pill" data-branch-filter="matematik">Matematik</button>
@@ -1660,7 +1638,6 @@
             <button type="button" class="switch-pill" data-branch-filter="turkce">Türkçe</button>
           </div>
 
-          <!-- Status Chips + Expand/Collapse All -->
           <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
             <div class="status-chips">
               <button type="button" class="status-chip active" data-status-filter="all">Hepsi</button>
@@ -1672,7 +1649,6 @@
           </div>
         </div>
 
-        <!-- Branch Mini Bento Summary -->
         <div class="kpi-grid tabular">
           <div class="kpi-bento" style="padding:8px 10px;">
             <span class="kpi-lbl" style="color:var(--emerald-bright);">MATEMATİK</span>
@@ -1688,10 +1664,8 @@
           </div>
         </div>
 
-        <!-- Grouped Accordion Container -->
         <div id="topicsGroupedContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
 
-        <!-- Custom Topic Adder -->
         <div class="bento-card" style="padding:12px;">
           <div class="section-header" style="margin-bottom:8px;">
             <span class="section-title">ÖZEL KONU / BAŞLIK EKLE</span>
@@ -1708,7 +1682,7 @@
         </div>
       </section>
 
-      <!-- TAB 3: SINAV & ODAK REAKTÖRÜ (CENTER POWER ORB) -->
+      <!-- TAB 3: SINAV & ODAK REAKTÖRÜ -->
       <section id="tab-timer" class="tab-panel">
         <div class="bento-card bento-emerald">
           <div class="section-header">
@@ -1786,7 +1760,6 @@
           </div>
 
           <div class="net-calc-grid">
-            <!-- Sayısal Box -->
             <div class="sub-calc-box">
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <span style="font-size:12px; font-weight:800; color:var(--emerald-bright);">SAYISAL (50)</span>
@@ -1798,7 +1771,6 @@
               </div>
             </div>
 
-            <!-- Sözel Box -->
             <div class="sub-calc-box">
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <span style="font-size:12px; font-weight:800; color:var(--gold);">SÖZEL (50)</span>
@@ -1825,7 +1797,6 @@
           </div>
         </div>
 
-        <!-- Net Progression Chart -->
         <div class="bento-card">
           <div class="section-header">
             <span class="section-title">NET ARTIŞ GRAFİĞİ</span>
@@ -1834,7 +1805,6 @@
           <div id="netChartContainer" style="width:100%; overflow:hidden;"></div>
         </div>
 
-        <!-- Exam History List -->
         <div class="bento-card">
           <div class="section-header">
             <span class="section-title">KAYITLI DENEMELER</span>
@@ -1846,6 +1816,27 @@
 
       <!-- TAB 5: SİSTEM & YEDEKLEME -->
       <section id="tab-settings" class="tab-panel">
+        <!-- App Icon PNG Generator -->
+        <div class="bento-card bento-gold">
+          <div class="section-header">
+            <span class="section-title" style="color:var(--gold);">
+              <i class="led-dot gold"></i>
+              ANA EKRAN UYGULAMA İKONU (PNG)
+            </span>
+          </div>
+          <p class="muted-note" style="margin-bottom:10px;">
+            Telefon ana ekranında DGS PULSE ambleminin görünmesi için aşağıdaki butonla <b>icon-192.png</b> ve <b>icon-512.png</b> dosyalarını indirip GitHub'daki <b>assets</b> klasörüne yükleyin.
+          </p>
+          <button type="button" id="downloadAppIconsBtn" class="btn btn-gold btn-block">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Uygulama İkonlarını İndir (PNG)
+          </button>
+        </div>
+
         <div class="bento-card">
           <div class="section-header">
             <span class="section-title">HEDEF VE SINAV KURALLARI</span>
@@ -1869,7 +1860,6 @@
           </div>
         </div>
 
-        <!-- JSON Backup & Restore -->
         <div class="bento-card bento-emerald">
           <div class="section-header">
             <span class="section-title" style="color:var(--emerald-bright);">
@@ -1907,7 +1897,6 @@
           </div>
         </div>
 
-        <!-- Demo & Reset Controls -->
         <div class="bento-card">
           <div class="section-header">
             <span class="section-title">ŞABLON VE SIFIRLAMA</span>
@@ -1940,7 +1929,6 @@
         <span>Konular</span>
       </button>
 
-      <!-- Center Power Orb (Odak Reactor) -->
       <button type="button" class="orb-slot" data-tab="timer" aria-label="Odak Reaktörü">
         <div class="center-power-orb">
           <svg width="25" height="25" viewBox="0 0 24 24" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1973,6 +1961,87 @@
       'use strict';
 
       /* =========================================================
+         0. DYNAMIC PNG APP ICON RENDERER (IOS + DOWNLOADABLE PNG)
+      ========================================================= */
+      function renderEmblemPngDataUrl(size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const s = size / 128;
+
+        // Background Chassis Gradient
+        const grad = ctx.createLinearGradient(0, 0, 0, size);
+        grad.addColorStop(0, '#132E26');
+        grad.addColorStop(1, '#040B09');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        // Inner Bezel Frame
+        const pad = 6 * s;
+        const r = 24 * s;
+        const w = size - pad * 2;
+        const h = size - pad * 2;
+        ctx.beginPath();
+        ctx.moveTo(pad + r, pad);
+        ctx.lineTo(pad + w - r, pad);
+        ctx.quadraticCurveTo(pad + w, pad, pad + w, pad + r);
+        ctx.lineTo(pad + w, pad + h - r);
+        ctx.quadraticCurveTo(pad + w, pad + h, pad + w - r, pad + h);
+        ctx.lineTo(pad + r, pad + h);
+        ctx.quadraticCurveTo(pad, pad + h, pad, pad + h - r);
+        ctx.lineTo(pad, pad + r);
+        ctx.quadraticCurveTo(pad, pad, pad + r, pad);
+        ctx.closePath();
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+        ctx.lineWidth = 3 * s;
+        ctx.stroke();
+
+        // Hexagon Core
+        const hex = [
+          [64, 18], [104, 41], [104, 87],
+          [64, 110], [24, 87], [24, 41]
+        ];
+        ctx.beginPath();
+        hex.forEach(([x, y], idx) => {
+          if (idx === 0) ctx.moveTo(x * s, y * s);
+          else ctx.lineTo(x * s, y * s);
+        });
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+        ctx.fill();
+        ctx.strokeStyle = '#10B981';
+        ctx.lineWidth = 4.5 * s;
+        ctx.stroke();
+
+        // Gold Pulse Line
+        const pulse = [
+          [36, 70], [52, 70], [60, 48],
+          [70, 82], [78, 60], [92, 60]
+        ];
+        ctx.beginPath();
+        pulse.forEach(([x, y], idx) => {
+          if (idx === 0) ctx.moveTo(x * s, y * s);
+          else ctx.lineTo(x * s, y * s);
+        });
+        ctx.strokeStyle = '#FBBF24';
+        ctx.lineWidth = 6 * s;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        return canvas.toDataURL('image/png');
+      }
+
+      // Inject 180x180 PNG for iOS Safari "Add to Home Screen" automatically
+      try {
+        const appleLink = document.getElementById('appleTouchIcon');
+        if (appleLink) {
+          appleLink.href = renderEmblemPngDataUrl(180);
+        }
+      } catch (e) {}
+
+      /* =========================================================
          1. SERVICE WORKER REGISTRATION (100% OFFLINE SUPPORT)
       ========================================================= */
       if ('serviceWorker' in navigator) {
@@ -1982,7 +2051,7 @@
       }
 
       /* =========================================================
-         2. WEB AUDIO SYNTHESIZED SOUND ENGINE (TACTILE CLICK + FANFARE)
+         2. WEB AUDIO SYNTHESIZED SOUND ENGINE
       ========================================================= */
       const SoundEngine = {
         ctx: null,
@@ -2016,7 +2085,6 @@
           osc.stop(now + duration + 0.02);
         },
         tap() {
-          // Crisp mechanical keycap switch click
           this.tone(920, 0.032, 'triangle', 0.07, 0);
           this.tone(420, 0.045, 'sine', 0.05, 0.012);
         },
@@ -2046,7 +2114,7 @@
       };
 
       /* =========================================================
-         3. EVOLVING RANK CRESTS (SV. 1 -> SV. 6), 138 TOPICS & BADGES
+         3. EVOLVING RANK CRESTS, 138 TOPICS & BADGES
       ========================================================= */
       const STORAGE_KEY = 'dgs_pulse_v2';
 
@@ -2088,7 +2156,6 @@
             <polygon points="18,11 20.2,15.5 25,16.2 21.5,19.6 22.3,24.4 18,22.1 13.7,24.4 14.5,19.6 11,16.2 15.8,15.5" fill="#34D399" stroke="#ECFDF5" stroke-width="1.2"/>
           </svg>`;
         }
-        // Level 6 — DGS Komutanı Grand Crest
         return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none">
           <path d="M12 6L15 3L18 6L21 3L24 6" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M2 11L8 15V25L2 20V11Z" fill="rgba(251,191,36,0.4)" stroke="#FBBF24" stroke-width="1.8"/>
@@ -2541,7 +2608,7 @@
       });
 
       /* =========================================================
-         8. RENDER DASHBOARD (RANK CREST, GAUGE, LED MATRIX, BADGES)
+         8. RENDER DASHBOARD
       ========================================================= */
       function renderDashboard() {
         const { current, next, xp } = getRankForXp(state.profile.xp || 0);
@@ -2562,7 +2629,6 @@
           document.getElementById('xpProgressBar').style.width = '100%';
         }
 
-        // Daily Question Goal Ring
         const today = getTodayStr();
         const todayData = state.activityLog[today] || { questions: 0, focusMinutes: 0 };
         const goal = Math.max(1, state.profile.dailyGoal || 100);
@@ -2577,7 +2643,6 @@
         document.getElementById('goalPercentBadge').textContent = `%${pct}`;
         document.getElementById('todayFocusSummary').textContent = `Bugün ${todayData.focusMinutes} dk odak süresi`;
 
-        // KPIs
         const exams = state.exams;
         const lastNet = exams.length ? exams[exams.length - 1].totalNet : 0;
         const avgNet = exams.length ? exams.reduce((a, b) => a + b.totalNet, 0) / exams.length : 0;
@@ -2594,7 +2659,6 @@
         const totalHours = (getTotalFocusMinutes() / 60).toFixed(1);
         document.getElementById('kpiTotalHours').textContent = `${totalHours} Saat Etüt`;
 
-        // 28-Day LED Keycap Matrix
         const grid = document.getElementById('activityHeatmapGrid');
         grid.innerHTML = '';
         for (let i = 27; i >= 0; i--) {
@@ -2620,7 +2684,6 @@
           grid.appendChild(cell);
         }
 
-        // Hardware Badge Slots
         const badgesGrid = document.getElementById('badgesGrid');
         badgesGrid.innerHTML = '';
         document.getElementById('badgeCountTag').textContent = `${state.unlockedBadges.length} / ${BADGES.length}`;
@@ -2638,7 +2701,6 @@
         });
       }
 
-      // Quick Add Keycap Buttons
       document.querySelectorAll('[data-add-q]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const val = parseInt(btn.getAttribute('data-add-q'), 10);
@@ -2667,7 +2729,7 @@
       });
 
       /* =========================================================
-         9. RENDER & SEARCHABLE ACCORDION TOPICS (138 TOPICS)
+         9. RENDER & SEARCHABLE ACCORDION TOPICS
       ========================================================= */
       function renderTopics() {
         const matTopics = state.topics.filter((t) => t.branch === 'matematik');
@@ -2830,7 +2892,6 @@
         });
       }
 
-      // Search Bar Events
       const topicSearchInput = document.getElementById('topicSearchInput');
       const clearTopicSearchBtn = document.getElementById('clearTopicSearchBtn');
 
@@ -2848,7 +2909,6 @@
         renderTopics();
       });
 
-      // Branch Switch Bank
       document.querySelectorAll('[data-branch-filter]').forEach((btn) => {
         btn.addEventListener('click', () => {
           SoundEngine.tap();
@@ -2859,7 +2919,6 @@
         });
       });
 
-      // Status Filter Chips
       document.querySelectorAll('[data-status-filter]').forEach((btn) => {
         btn.addEventListener('click', () => {
           SoundEngine.tap();
@@ -2870,7 +2929,6 @@
         });
       });
 
-      // Expand / Collapse All Groups
       let allExpanded = false;
       document.getElementById('toggleAllGroupsBtn').addEventListener('click', () => {
         SoundEngine.tap();
@@ -2887,7 +2945,6 @@
         renderTopics();
       });
 
-      // Add Custom Topic
       document.getElementById('addTopicBtn').addEventListener('click', () => {
         const branch = document.getElementById('newTopicBranch').value;
         const titleInput = document.getElementById('newTopicTitle');
@@ -2920,7 +2977,7 @@
       });
 
       /* =========================================================
-         10. EXAM NET CALCULATOR (0.25 DEFAULT PENALTY) & SVG CHART
+         10. EXAM NET CALCULATOR & SVG CHART
       ========================================================= */
       const sayC = document.getElementById('sayCorrectInput');
       const sayW = document.getElementById('sayWrongInput');
@@ -3091,7 +3148,7 @@
       }
 
       /* =========================================================
-         11. MACHINED HARDWARE ROTARY DIAL TIMER (135 MIN DGS)
+         11. MACHINED HARDWARE ROTARY DIAL TIMER
       ========================================================= */
       function buildDialTicks() {
         const g = document.getElementById('dialTickMarks');
@@ -3228,12 +3285,27 @@
       });
 
       /* =========================================================
-         12. SETTINGS, JSON BACKUP/RESTORE & SAMPLE DATA
+         12. SETTINGS, PNG ICON DOWNLOADER & JSON BACKUP
       ========================================================= */
       function renderSettings() {
         document.getElementById('dailyGoalSettingInput').value = state.profile.dailyGoal || 100;
         document.getElementById('penaltyFactorSelect').value = String(state.profile.penaltyFactor || 0.25);
       }
+
+      document.getElementById('downloadAppIconsBtn').addEventListener('click', () => {
+        SoundEngine.success();
+        [192, 512].forEach((size, idx) => {
+          setTimeout(() => {
+            const link = document.createElement('a');
+            link.download = `icon-${size}.png`;
+            link.href = renderEmblemPngDataUrl(size);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+          }, idx * 250);
+        });
+        showToast('icon-192.png ve icon-512.png indiriliyor!', 'gold');
+      });
 
       document.getElementById('saveGoalSettingBtn').addEventListener('click', () => {
         const val = parseInt(document.getElementById('dailyGoalSettingInput').value, 10);
@@ -3348,9 +3420,6 @@
           .replace(/"/g, '&quot;');
       }
 
-      /* =========================================================
-         13. INITIAL RENDER BOOTSTRAP
-      ========================================================= */
       function renderAll() {
         updateSoundButtonUI();
         renderDashboard();
