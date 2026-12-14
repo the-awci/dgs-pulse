@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="chassisGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132E26" />
+      <stop offset="100%" stop-color="#040B09" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#chassisGrad)" />
+  <rect x="6" y="6" width="116" height="116" rx="24" fill="none" stroke="#34D399" stroke-width="3" stroke-opacity="0.45" />
+  <polygon points="64,18 104,41 104,87 64,110 24,87 24,41" fill="rgba(16,185,129,0.22)" stroke="#10B981" stroke-width="4.5" />
+  <polyline points="36,70 52,70 60,48 70,82 78,60 92,60" fill="none" stroke="#FBBF24" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

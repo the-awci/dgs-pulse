@@ -1,0 +1,3368 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#040B09" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DGS PULSE" />
+  <meta name="description" content="DGS PULSE — %100 Çevrimdışı Kişisel Sınav & Net Koçu" />
+  <title>DGS PULSE — Kişisel Sınav & Net Koçu</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/emblem.svg" />
+  <style>
+    :root {
+      --bg-outer: #020504;
+      --bg-chassis: #040B09;
+      --bg-bento: #091713;
+      --bg-bento-top: #0E221C;
+      --bg-well: #040C0A;
+      --bg-key-dark: #102620;
+      --emerald: #10B981;
+      --emerald-bright: #34D399;
+      --emerald-lip: #044E38;
+      --emerald-dim: rgba(16, 185, 129, 0.16);
+      --emerald-border: rgba(52, 211, 153, 0.32);
+      --gold: #FBBF24;
+      --gold-deep: #D97706;
+      --gold-lip: #78350F;
+      --gold-dim: rgba(251, 191, 36, 0.16);
+      --gold-border: rgba(251, 191, 36, 0.34);
+      --teal: #2DD4BF;
+      --rose: #FB7185;
+      --rose-lip: #881337;
+      --rose-dim: rgba(251, 113, 133, 0.15);
+      --text-main: #ECFDF5;
+      --text-sub: #A7F3D0;
+      --text-dim: #649483;
+      --rim-light: rgba(167, 243, 208, 0.22);
+      --bento-border: rgba(52, 211, 153, 0.15);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================
+       HARDWARE CHASSIS & CARBON-EMERALD MICRO-TEXTURE
+    ========================================================= */
+    .app-shell {
+      max-width: 448px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg-chassis);
+      background-image:
+        radial-gradient(ellipse 95% 32% at 50% 0%, rgba(16, 185, 129, 0.16) 0%, transparent 70%),
+        radial-gradient(circle at 88% 18%, rgba(251, 191, 36, 0.08) 0%, transparent 45%),
+        radial-gradient(rgba(52, 211, 153, 0.085) 1px, transparent 1px),
+        radial-gradient(rgba(0, 0, 0, 0.65) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 12px 12px, 12px 12px;
+      background-position: 0 0, 0 0, 0 0, 6px 6px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-left: 1.5px solid rgba(52, 211, 153, 0.14);
+      border-right: 1.5px solid rgba(52, 211, 153, 0.14);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
+    }
+
+    /* =========================================================
+       TOP HARDWARE BEZEL HEADER
+    ========================================================= */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: calc(11px + var(--safe-top)) 14px 11px;
+      background: linear-gradient(180deg, rgba(8, 21, 17, 0.96) 0%, rgba(4, 11, 9, 0.92) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 2px solid #020705;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(52, 211, 153, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-housing {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #132E26 0%, #081713 100%);
+      border: 1px solid var(--emerald-border);
+      box-shadow:
+        0 3px 0 #020806,
+        inset 0 1px 0 rgba(167, 243, 208, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-housing img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hw-led-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #030A08;
+      color: var(--emerald-bright);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+
+    .led-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 8px var(--emerald-bright);
+    }
+
+    .led-dot.gold {
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .rank-subtitle {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .streak-module {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.22) 0%, rgba(217, 119, 6, 0.14) 100%);
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 3px 0 #3D1D06, inset 0 1px 0 rgba(254, 243, 199, 0.28);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Tactile Icon Switch */
+    .key-icon-btn {
+      width: 38px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      background: linear-gradient(180deg, #132C25 0%, #0B1B16 100%);
+      box-shadow: 0 3px 0 #020806, inset 0 1px 0 rgba(167, 243, 208, 0.22);
+      color: var(--text-dim);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .key-icon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #020806, inset 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+
+    .key-icon-btn.active-emerald {
+      color: var(--emerald-bright);
+      border-color: var(--emerald-border);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.26) 0%, rgba(6, 78, 59, 0.35) 100%);
+    }
+
+    /* =========================================================
+       MAIN VIEWPORT & 3D BENTO MODULES
+    ========================================================= */
+    .main-view {
+      flex: 1;
+      padding: 14px 14px calc(104px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: panelSnap 0.18s ease-out;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    @keyframes panelSnap {
+      from { opacity: 0; transform: translateY(5px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* 3D Tactile Bento Chassis */
+    .bento-card {
+      background: linear-gradient(180deg, var(--bg-bento-top) 0%, var(--bg-bento) 100%);
+      border: 1px solid var(--bento-border);
+      border-top-color: var(--rim-light);
+      border-bottom: 3px solid #020806;
+      border-radius: 18px;
+      padding: 15px;
+      position: relative;
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .bento-emerald {
+      border-color: rgba(16, 185, 129, 0.30);
+      border-top-color: rgba(110, 231, 183, 0.38);
+      background: linear-gradient(180deg, #102B23 0%, #081813 100%);
+    }
+
+    .bento-gold {
+      border-color: rgba(251, 191, 36, 0.32);
+      border-top-color: rgba(253, 230, 138, 0.38);
+      background: linear-gradient(180deg, #1B2214 0%, #0B1511 100%);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Recessed Hardware Readout Badge */
+    .readout-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--bg-well);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.75);
+    }
+
+    .readout-badge.gold {
+      color: var(--gold);
+      border-color: rgba(251, 191, 36, 0.28);
+    }
+
+    /* =========================================================
+       3D MECHANICAL KEYCAP BUTTONS
+    ========================================================= */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      user-select: none;
+      font-family: inherit;
+      transition: transform 0.07s ease, box-shadow 0.07s ease, filter 0.15s ease;
+    }
+
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Primary Emerald Keycap */
+    .btn-emerald {
+      background: linear-gradient(180deg, #34D399 0%, #10B981 55%, #059669 100%);
+      color: #021710;
+      border-color: rgba(167, 243, 208, 0.65);
+      box-shadow:
+        0 4px 0 var(--emerald-lip),
+        0 7px 14px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-emerald:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 var(--emerald-lip),
+        0 2px 5px rgba(0, 0, 0, 0.5),
+        inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Backlit Emerald Switch Keycap */
+    .btn-emerald-key {
+      background: linear-gradient(180deg, #13382D 0%, #0A221B 100%);
+      color: var(--emerald-bright);
+      border-color: rgba(52, 211, 153, 0.36);
+      box-shadow:
+        0 4px 0 #03110D,
+        0 6px 12px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(167, 243, 208, 0.25);
+    }
+
+    .btn-emerald-key:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 #03110D,
+        inset 0 2px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Gold Keycap */
+    .btn-gold {
+      background: linear-gradient(180deg, #FDE68A 0%, #FBBF24 50%, #D97706 100%);
+      color: #1C1102;
+      border-color: rgba(254, 243, 199, 0.7);
+      box-shadow:
+        0 4px 0 var(--gold-lip),
+        0 7px 14px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-gold:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 var(--gold-lip),
+        inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-gold-key {
+      background: linear-gradient(180deg, #2D2410 0%, #1A1509 100%);
+      color: var(--gold);
+      border-color: rgba(251, 191, 36, 0.36);
+      box-shadow:
+        0 4px 0 #0E0B04,
+        inset 0 1px 0 rgba(254, 243, 199, 0.22);
+    }
+
+    .btn-gold-key:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 #0E0B04,
+        inset 0 2px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Machined Dark Graphite Keycap */
+    .btn-ghost {
+      background: linear-gradient(180deg, #152D26 0%, #0C1C17 100%);
+      color: var(--text-main);
+      border-color: rgba(52, 211, 153, 0.20);
+      box-shadow:
+        0 4px 0 #030A08,
+        0 6px 10px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(167, 243, 208, 0.16);
+    }
+
+    .btn-ghost:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 #030A08,
+        inset 0 2px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Danger Keycap */
+    .btn-danger {
+      background: linear-gradient(180deg, #3A121C 0%, #220A10 100%);
+      color: var(--rose);
+      border-color: rgba(251, 113, 133, 0.36);
+      box-shadow:
+        0 4px 0 #120408,
+        inset 0 1px 0 rgba(255, 228, 230, 0.18);
+    }
+
+    .btn-danger:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #120408;
+    }
+
+    /* =========================================================
+       RECESSED HARDWARE INPUT WELLS
+    ========================================================= */
+    .input-field, .select-field {
+      width: 100%;
+      background: var(--bg-well);
+      border: 1px solid rgba(52, 211, 153, 0.18);
+      border-top-color: #010403;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(167, 243, 208, 0.08);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-field::placeholder {
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .input-field:focus, .select-field:focus {
+      border-color: var(--emerald-bright);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75), 0 0 0 2px rgba(16, 185, 129, 0.22);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* =========================================================
+       RANK CREST & SEGMENTED XP METER
+    ========================================================= */
+    .rank-deck {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rank-crest-housing {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #1E2916 0%, #0B140E 100%);
+      border: 1.5px solid var(--gold-border);
+      box-shadow:
+        0 4px 0 #050906,
+        0 0 18px rgba(251, 191, 36, 0.18),
+        inset 0 1px 0 rgba(254, 243, 199, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .xp-well {
+      width: 100%;
+      height: 11px;
+      background: var(--bg-well);
+      border-radius: 999px;
+      padding: 2px;
+      border: 1px solid rgba(52, 211, 153, 0.16);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
+      margin-top: 10px;
+    }
+
+    .xp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald) 0%, var(--emerald-bright) 55%, var(--gold) 100%);
+      border-radius: 999px;
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.55);
+      transition: width 0.35s ease;
+    }
+
+    /* =========================================================
+       DAILY GOAL GAUGE & KEYCAP CONTROLS
+    ========================================================= */
+    .goal-hero {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .ring-bezel {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #102821, #040B09);
+      border: 1.5px solid rgba(52, 211, 153, 0.24);
+      box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.65),
+        inset 0 2px 6px rgba(0, 0, 0, 0.85);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-bezel svg {
+      transform: rotate(-90deg);
+      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.32));
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .ring-value {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .ring-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .goal-controls {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .quick-add-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    /* =========================================================
+       3D BENTO MINI KPI MODULES
+    ========================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .kpi-bento {
+      background: linear-gradient(180deg, #0F241E 0%, #081511 100%);
+      border: 1px solid rgba(52, 211, 153, 0.16);
+      border-top-color: rgba(167, 243, 208, 0.24);
+      border-bottom: 3px solid #020806;
+      border-radius: 14px;
+      padding: 10px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .kpi-val {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .kpi-lbl {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* =========================================================
+       BACKLIT LED KEYCAP MATRIX (28-DAY HEATMAP)
+    ========================================================= */
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .led-key-cell {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #0D1E19 0%, #07120F 100%);
+      border: 1px solid rgba(52, 211, 153, 0.12);
+      border-top-color: rgba(167, 243, 208, 0.16);
+      box-shadow: 0 2.5px 0 #020605, inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: transform 0.07s ease, box-shadow 0.07s ease;
+    }
+
+    .led-key-cell:active {
+      transform: translateY(2px);
+      box-shadow: 0 0.5px 0 #020605;
+    }
+
+    .led-1 {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.28), rgba(6, 78, 59, 0.35));
+      border-color: rgba(52, 211, 153, 0.34);
+      color: var(--text-main);
+    }
+
+    .led-2 {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.55), rgba(5, 150, 105, 0.55));
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #FFFFFF;
+      box-shadow: 0 2.5px 0 #032B1F, 0 0 8px rgba(16, 185, 129, 0.22);
+    }
+
+    .led-3 {
+      background: linear-gradient(180deg, #34D399, #10B981);
+      border-color: #A7F3D0;
+      color: #021710;
+      box-shadow: 0 2.5px 0 #044E38, 0 0 10px rgba(52, 211, 153, 0.38);
+    }
+
+    .led-4 {
+      background: linear-gradient(180deg, #FDE68A, #FBBF24 60%, #10B981);
+      border-color: #FEF3C7;
+      color: #1A1002;
+      box-shadow: 0 2.5px 0 #78350F, 0 0 12px rgba(251, 191, 36, 0.45);
+    }
+
+    .led-today {
+      outline: 2px solid var(--gold);
+      outline-offset: 1px;
+    }
+
+    .heat-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* =========================================================
+       HARDWARE BADGE SLOTS
+    ========================================================= */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .badge-slot {
+      background: var(--bg-well);
+      border: 1px solid rgba(52, 211, 153, 0.12);
+      border-radius: 13px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      opacity: 0.42;
+      filter: grayscale(1);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75);
+      transition: all 0.2s ease;
+    }
+
+    .badge-slot.unlocked {
+      opacity: 1;
+      filter: none;
+      background: linear-gradient(180deg, #242111 0%, #111610 100%);
+      border-color: var(--gold-border);
+      border-top-color: rgba(254, 243, 199, 0.36);
+      box-shadow: 0 4px 0 #070906, 0 0 14px rgba(251, 191, 36, 0.18);
+    }
+
+    .badge-name {
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    /* =========================================================
+       TOPICS SEARCH, TACTILE SWITCHES & ACCORDION MODULES
+    ========================================================= */
+    .search-box-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--emerald-bright);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-box-input {
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      background: #132E26;
+      color: var(--text-sub);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .search-clear-btn.visible {
+      display: flex;
+    }
+
+    .switch-bank {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: var(--bg-well);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid rgba(52, 211, 153, 0.15);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+    }
+
+    .switch-pill {
+      padding: 7px 4px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--text-dim);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      font-family: inherit;
+    }
+
+    .switch-pill.active {
+      background: linear-gradient(180deg, #163B30 0%, #0D251E 100%);
+      color: var(--emerald-bright);
+      border-color: var(--emerald-border);
+      box-shadow: 0 2px 0 #020806, inset 0 1px 0 rgba(167, 243, 208, 0.25);
+    }
+
+    .status-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .status-chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #0A1814;
+      border: 1px solid rgba(52, 211, 153, 0.16);
+      box-shadow: 0 2px 0 #020705;
+      color: var(--text-dim);
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .status-chip.active {
+      background: linear-gradient(180deg, #14362C 0%, #0B201A 100%);
+      border-color: var(--emerald-border);
+      color: var(--emerald-bright);
+    }
+
+    .topic-group-card {
+      background: linear-gradient(180deg, #0E221C 0%, #081511 100%);
+      border: 1px solid rgba(52, 211, 153, 0.16);
+      border-top-color: rgba(167, 243, 208, 0.22);
+      border-bottom: 3px solid #020705;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42);
+    }
+
+    .topic-group-header {
+      width: 100%;
+      padding: 12px 14px;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .topic-group-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .topic-group-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .topic-group-sub {
+      font-size: 10.5px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .topic-group-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chevron-icon {
+      transition: transform 0.2s ease;
+      color: var(--text-dim);
+    }
+
+    .topic-group-card.open .chevron-icon {
+      transform: rotate(180deg);
+      color: var(--emerald-bright);
+    }
+
+    .topic-group-body {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px;
+      background: var(--bg-well);
+      border-top: 1px solid rgba(52, 211, 153, 0.14);
+    }
+
+    .topic-group-card.open .topic-group-body {
+      display: flex;
+    }
+
+    .topic-item {
+      background: linear-gradient(180deg, #0D1E19 0%, #081310 100%);
+      border: 1px solid rgba(52, 211, 153, 0.12);
+      border-bottom: 2px solid #020605;
+      border-radius: 11px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topic-item.done {
+      border-color: rgba(52, 211, 153, 0.36);
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), #081310);
+    }
+
+    .topic-item.studying {
+      border-color: var(--gold-border);
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.11), #081310);
+    }
+
+    .topic-switch-btn {
+      width: 34px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      background: linear-gradient(180deg, #142D26 0%, #0B1A15 100%);
+      box-shadow: 0 2.5px 0 #020605, inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.07s ease;
+    }
+
+    .topic-switch-btn:active {
+      transform: translateY(2px);
+    }
+
+    .topic-item.studying .topic-switch-btn {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.3), rgba(180, 83, 9, 0.3));
+      color: var(--gold);
+    }
+
+    .topic-item.done .topic-switch-btn {
+      border-color: var(--emerald-bright);
+      background: linear-gradient(180deg, #34D399, #10B981);
+      color: #021710;
+      box-shadow: 0 2.5px 0 var(--emerald-lip);
+    }
+
+    .topic-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .topic-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .topic-meta {
+      font-size: 11px;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 3px;
+    }
+
+    .cat-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    /* =========================================================
+       EXAM NET CALCULATOR & CHART
+    ========================================================= */
+    .net-calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sub-calc-box {
+      background: rgba(4, 12, 10, 0.65);
+      border: 1px solid rgba(52, 211, 153, 0.16);
+      border-radius: 13px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6);
+    }
+
+    .net-preview-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-well);
+      border: 1px solid var(--emerald-border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.78);
+    }
+
+    .exam-row {
+      background: linear-gradient(180deg, #0E221C 0%, #081511 100%);
+      border: 1px solid rgba(52, 211, 153, 0.15);
+      border-bottom: 2.5px solid #020705;
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* =========================================================
+       MACHINED HARDWARE ROTARY DIAL (TIMER REACTOR)
+    ========================================================= */
+    .reactor-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 0 2px;
+      gap: 16px;
+    }
+
+    .dial-chassis {
+      position: relative;
+      width: 244px;
+      height: 244px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, #153129 0%, #06110E 70%, #020705 100%);
+      border: 2px solid rgba(52, 211, 153, 0.28);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.75),
+        inset 0 2px 3px rgba(167, 243, 208, 0.25),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dial-chassis.running {
+      border-color: var(--emerald-bright);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.78),
+        0 0 28px rgba(16, 185, 129, 0.28),
+        inset 0 2px 3px rgba(167, 243, 208, 0.35);
+    }
+
+    .dial-chassis svg {
+      transform: rotate(-90deg);
+    }
+
+    .dial-inner-screen {
+      position: absolute;
+      width: 166px;
+      height: 166px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, #0A1915, #030907);
+      border: 1.5px solid rgba(52, 211, 153, 0.2);
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .reactor-time {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
+      text-shadow: 0 0 14px rgba(52, 211, 153, 0.35);
+    }
+
+    .reactor-mode-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      margin-top: 4px;
+      line-height: 1.25;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    /* =========================================================
+       BOTTOM HARDWARE DOCK WITH CENTER POWER ORB
+    ========================================================= */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 448px;
+      z-index: 40;
+      background: linear-gradient(180deg, #0B1C17 0%, #040B09 100%);
+      border-top: 1.5px solid rgba(52, 211, 153, 0.24);
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(167, 243, 208, 0.16);
+      padding: 7px 8px calc(8px + var(--safe-bottom));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: end;
+      gap: 5px;
+    }
+
+    .dock-key {
+      background: linear-gradient(180deg, #112620 0%, #091511 100%);
+      border: 1px solid rgba(52, 211, 153, 0.14);
+      border-bottom: 3px solid #020605;
+      color: var(--text-dim);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 11px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.07s ease, all 0.14s ease;
+      font-family: inherit;
+    }
+
+    .dock-key:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+    }
+
+    .dock-key.active {
+      color: var(--emerald-bright);
+      background: linear-gradient(180deg, #173B30 0%, #0C231C 100%);
+      border-color: var(--emerald-border);
+      box-shadow: 0 3px 0 #020806, 0 0 12px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(167, 243, 208, 0.28);
+    }
+
+    /* Center Power Orb (Odak) */
+    .orb-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      padding-bottom: 2px;
+    }
+
+    .center-power-orb {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      margin-top: -22px;
+      margin-bottom: 3px;
+      background: linear-gradient(180deg, #163A2F 0%, #0A1E18 100%);
+      border: 2px solid rgba(52, 211, 153, 0.35);
+      box-shadow:
+        0 5px 0 #020806,
+        0 10px 20px rgba(0, 0, 0, 0.85),
+        inset 0 2px 1px rgba(167, 243, 208, 0.32);
+      color: var(--emerald-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.07s ease, box-shadow 0.12s ease;
+    }
+
+    .orb-slot:active .center-power-orb {
+      transform: translateY(3px);
+      box-shadow:
+        0 2px 0 #020806,
+        0 4px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    .orb-slot.active .center-power-orb {
+      background: linear-gradient(180deg, #34D399 0%, #10B981 55%, #059669 100%);
+      border-color: #A7F3D0;
+      color: #021710;
+      box-shadow:
+        0 5px 0 var(--emerald-lip),
+        0 0 22px rgba(16, 185, 129, 0.52),
+        inset 0 2px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    .orb-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-dim);
+    }
+
+    .orb-slot.active .orb-label {
+      color: var(--emerald-bright);
+    }
+
+    /* =========================================================
+       TOAST NOTIFICATION
+    ========================================================= */
+    .toast {
+      position: fixed;
+      top: calc(68px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: linear-gradient(180deg, #112A22 0%, #081612 100%);
+      border: 1.5px solid var(--emerald-bright);
+      border-bottom: 3px solid #020806;
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.78);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.gold {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .toast.error {
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+
+    .muted-note {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* =========================================================
+       RANK-UP CELEBRATION MODAL & PARTICLE CANVAS
+    ========================================================= */
+    .rankup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 7, 5, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .rankup-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    #celebrationCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .rankup-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(180deg, #132F26 0%, #06110E 100%);
+      border: 2px solid var(--gold);
+      border-bottom: 5px solid #451A03;
+      border-radius: 24px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      box-shadow:
+        0 0 50px rgba(16, 185, 129, 0.34),
+        0 0 90px rgba(251, 191, 36, 0.24);
+      animation: rankPop 0.45s cubic-bezier(0.17, 0.89, 0.32, 1.28);
+      overflow: hidden;
+    }
+
+    @keyframes rankPop {
+      0% { transform: scale(0.72) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .sunburst-bg {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      width: 280px;
+      height: 280px;
+      margin-left: -140px;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg 15deg,
+        rgba(251, 191, 36, 0.16) 15deg 30deg,
+        transparent 30deg 45deg,
+        rgba(16, 185, 129, 0.16) 45deg 60deg,
+        transparent 60deg 75deg,
+        rgba(251, 191, 36, 0.16) 75deg 90deg,
+        transparent 90deg 105deg,
+        rgba(16, 185, 129, 0.16) 105deg 120deg,
+        transparent 120deg 135deg,
+        rgba(251, 191, 36, 0.16) 135deg 150deg,
+        transparent 150deg 165deg,
+        rgba(16, 185, 129, 0.16) 165deg 180deg,
+        transparent 180deg 360deg
+      );
+      border-radius: 50%;
+      animation: spinSlow 14s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .rankup-emblem {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #252714 0%, #0C1510 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 5px 0 #3D1D06, 0 0 28px rgba(251, 191, 36, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rankup-kicker {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      margin-bottom: 4px;
+    }
+
+    .rankup-level-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--bg-well);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .rankup-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .rankup-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Hardware Bezel Top Header -->
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <div class="brand-housing">
+          <img src="./assets/emblem.svg" alt="DGS PULSE" onerror="this.style.display='none'; document.getElementById('brandFallbackSvg').style.display='block';" />
+          <svg id="brandFallbackSvg" style="display:none;" width="26" height="26" viewBox="0 0 24 24" fill="rgba(16,185,129,0.22)" stroke="#34D399" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <polyline points="7.5 13 10.5 10 13 13 16.5 9" fill="none" stroke="#FBBF24"></polyline>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <div class="brand-name">
+            <span>DGS PULSE</span>
+            <span class="hw-led-pill"><i class="led-dot"></i>OFFLINE</span>
+          </div>
+          <div class="rank-subtitle" id="headerRankLabel">Sv. 1 — Aday Stratejist</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="streak-module tabular" title="Kesintisiz Çalışma Serisi">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="rgba(251,191,36,0.32)" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+          </svg>
+          <span id="headerStreakVal">0 GÜN</span>
+        </div>
+        <button class="key-icon-btn active-emerald" id="soundToggleBtn" type="button" aria-label="Ses Açık/Kapalı" title="Ses Efektleri">
+          <svg id="soundOnIcon" width="18" height="18" viewBox="0 0 24 24" fill="rgba(52,211,153,0.24)" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none"></path>
+          </svg>
+          <svg id="soundOffIcon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="rgba(251,113,133,0.18)" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="toastBanner" class="toast" role="status"></div>
+
+    <!-- Rank-Up Celebration Overlay -->
+    <div id="rankupOverlay" class="rankup-overlay" role="dialog" aria-modal="true" aria-labelledby="rankupTitleText">
+      <canvas id="celebrationCanvas"></canvas>
+      <div class="rankup-card">
+        <div class="sunburst-bg"></div>
+        <div class="rankup-emblem" id="rankupCrestContainer"></div>
+        <div class="rankup-kicker">RÜTBE TERFİSİ</div>
+        <div class="rankup-level-badge tabular" id="rankupLevelBadge">SEVİYE 2</div>
+        <div class="rankup-title" id="rankupTitleText">Analitik Çırak</div>
+        <p class="rankup-desc" id="rankupDescText">Disiplinli çalışman meyvesini veriyor. Yeni unvanın aktif edildi!</p>
+        <button type="button" id="closeRankupBtn" class="btn btn-gold btn-block">Devam Et</button>
+      </div>
+    </div>
+
+    <!-- Main View -->
+    <main class="main-view">
+      <!-- TAB 1: KOMUTA MERKEZİ -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <!-- Evolving Rank Crest & XP Bento Module -->
+        <div class="bento-card bento-gold">
+          <div class="section-header" style="margin-bottom:8px;">
+            <span class="section-title" style="color:var(--gold);">
+              <i class="led-dot gold"></i>
+              RÜTBE MODÜLÜ
+            </span>
+            <span class="readout-badge gold tabular" id="xpCounterTag">0 / 350 XP</span>
+          </div>
+          <div class="rank-deck">
+            <div class="rank-crest-housing" id="dashboardRankCrest"></div>
+            <div style="flex:1; min-width:0;">
+              <strong id="dashboardRankTitle" style="display:block; font-size:15.5px; color:var(--text-main);">Seviye 1 — Aday Stratejist</strong>
+              <span class="muted-note tabular" id="nextRankHint" style="font-size:11.5px;">Sonraki rütbeye 350 XP</span>
+              <div class="xp-well">
+                <div class="xp-fill" id="xpProgressBar" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Question Target Gauge + Mechanical Keycaps -->
+        <div class="bento-card bento-emerald">
+          <div class="section-header">
+            <span class="section-title" style="color:var(--emerald-bright);">
+              <i class="led-dot"></i>
+              GÜNLÜK SORU SAYACI
+            </span>
+            <span class="readout-badge tabular" id="goalPercentBadge">%0</span>
+          </div>
+
+          <div class="goal-hero">
+            <div class="ring-bezel">
+              <svg width="106" height="106" viewBox="0 0 116 116">
+                <circle cx="58" cy="58" r="48" fill="none" stroke="#030907" stroke-width="11"></circle>
+                <circle id="dailyGoalRing" cx="58" cy="58" r="48" fill="none" stroke="#10B981" stroke-width="11" stroke-linecap="round" stroke-dasharray="301.59" stroke-dashoffset="301.59" style="transition: stroke-dashoffset 0.4s ease;"></circle>
+              </svg>
+              <div class="ring-center tabular">
+                <span class="ring-value" id="todayQuestionsVal">0</span>
+                <span class="ring-label" id="dailyGoalTargetLabel">/ 100 SORU</span>
+              </div>
+            </div>
+
+            <div class="goal-controls">
+              <div class="quick-add-grid">
+                <button type="button" class="btn btn-emerald-key btn-sm tabular" data-add-q="10">+10</button>
+                <button type="button" class="btn btn-emerald-key btn-sm tabular" data-add-q="20">+20</button>
+                <button type="button" class="btn btn-emerald-key btn-sm tabular" data-add-q="50">+50</button>
+              </div>
+              <div class="input-row">
+                <input type="number" id="customQuestionInput" class="input-field tabular" min="1" max="1000" placeholder="Adet gir..." style="padding:8px 10px; font-size:13px;" />
+                <button type="button" id="addCustomQuestionBtn" class="btn btn-emerald btn-sm">Ekle</button>
+              </div>
+              <span class="muted-note" id="todayFocusSummary">Bugün 0 dk odak süresi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D KPI Bento Grid -->
+        <div class="kpi-grid tabular">
+          <div class="kpi-bento">
+            <span class="kpi-lbl">SON NET</span>
+            <span class="kpi-val" id="kpiLastNet" style="color:var(--emerald-bright);">0.00</span>
+            <span class="muted-note" style="font-size:10px;" id="kpiAvgNet">Ort: 0.00</span>
+          </div>
+          <div class="kpi-bento">
+            <span class="kpi-lbl">MÜFREDAT</span>
+            <span class="kpi-val" id="kpiTopicPct" style="color:var(--gold);">%0</span>
+            <span class="muted-note" style="font-size:10px;" id="kpiTopicCount">0 / 138 Konu</span>
+          </div>
+          <div class="kpi-bento">
+            <span class="kpi-lbl">TOPLAM SORU</span>
+            <span class="kpi-val" id="kpiTotalQuestions">0</span>
+            <span class="muted-note" style="font-size:10px;" id="kpiTotalHours">0.0 Saat Etüt</span>
+          </div>
+        </div>
+
+        <!-- 28-Day Backlit LED Switch Matrix -->
+        <div class="bento-card">
+          <div class="section-header">
+            <span class="section-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(16,185,129,0.25)" stroke="var(--emerald-bright)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              28 GÜNLÜK LED MATRİSİ
+            </span>
+            <span class="readout-badge tabular" id="heatmapSelectedDetail" style="font-size:10px;">Tuşa dokun</span>
+          </div>
+          <div class="heatmap-grid" id="activityHeatmapGrid"></div>
+          <div class="heat-legend">
+            <span>28 gün önce</span>
+            <div style="display:flex; align-items:center; gap:4px;">
+              <span>Az</span>
+              <span style="width:12px; height:12px; border-radius:3px; background:#0A1814; border:1px solid rgba(52,211,153,0.16);"></span>
+              <span style="width:12px; height:12px; border-radius:3px; background:rgba(16,185,129,0.28);"></span>
+              <span style="width:12px; height:12px; border-radius:3px; background:rgba(16,185,129,0.58);"></span>
+              <span style="width:12px; height:12px; border-radius:3px; background:var(--emerald-bright);"></span>
+              <span style="width:12px; height:12px; border-radius:3px; background:linear-gradient(135deg,var(--gold),var(--emerald));"></span>
+              <span>Tam</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hardware Badge Slots -->
+        <div class="bento-card">
+          <div class="section-header">
+            <span class="section-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(251,191,36,0.25)" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="7"></circle>
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+              </svg>
+              DONANIM ROZET SLOTLARI
+            </span>
+            <span class="readout-badge gold tabular" id="badgeCountTag">0 / 8</span>
+          </div>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: KONU BİTİRME HARİTASI (138 KONU + AKILLI ARAMA & AKORDEON) -->
+      <section id="tab-topics" class="tab-panel">
+        <div class="bento-card bento-emerald" style="padding:14px;">
+          <div class="section-header" style="margin-bottom:10px;">
+            <span class="section-title" style="color:var(--emerald-bright);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(16,185,129,0.25)" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                <line x1="8" y1="2" x2="8" y2="18"></line>
+                <line x1="16" y1="6" x2="16" y2="22"></line>
+              </svg>
+              DGS MÜFREDAT HARİTASI
+            </span>
+            <span class="readout-badge tabular" id="topicsMasteryHeader">%0 Bitti (0/138)</span>
+          </div>
+
+          <!-- Instant Search Box -->
+          <div class="search-box-wrap" style="margin-bottom:10px;">
+            <span class="search-box-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(52,211,153,0.2)" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input type="text" id="topicSearchInput" class="input-field search-box-input" placeholder="Konu ara... (Örn: Üçgen, Paragraf, OBEB)" autocomplete="off" />
+            <button type="button" id="clearTopicSearchBtn" class="search-clear-btn" aria-label="Aramayı Temizle">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- 4-Way Branch Switch Bank -->
+          <div class="switch-bank" style="margin-bottom:10px;">
+            <button type="button" class="switch-pill active" data-branch-filter="all">Tümü</button>
+            <button type="button" class="switch-pill" data-branch-filter="matematik">Matematik</button>
+            <button type="button" class="switch-pill" data-branch-filter="geometri">Geometri</button>
+            <button type="button" class="switch-pill" data-branch-filter="turkce">Türkçe</button>
+          </div>
+
+          <!-- Status Chips + Expand/Collapse All -->
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+            <div class="status-chips">
+              <button type="button" class="status-chip active" data-status-filter="all">Hepsi</button>
+              <button type="button" class="status-chip" data-status-filter="0">Bekleyen</button>
+              <button type="button" class="status-chip" data-status-filter="1">Çalışılan</button>
+              <button type="button" class="status-chip" data-status-filter="2">Biten</button>
+            </div>
+            <button type="button" id="toggleAllGroupsBtn" class="btn btn-ghost btn-sm" style="padding:5px 9px; font-size:11px; flex-shrink:0;">Tümünü Aç</button>
+          </div>
+        </div>
+
+        <!-- Branch Mini Bento Summary -->
+        <div class="kpi-grid tabular">
+          <div class="kpi-bento" style="padding:8px 10px;">
+            <span class="kpi-lbl" style="color:var(--emerald-bright);">MATEMATİK</span>
+            <span class="kpi-val" style="font-size:15px;" id="matProgressVal">0 / 30</span>
+          </div>
+          <div class="kpi-bento" style="padding:8px 10px;">
+            <span class="kpi-lbl" style="color:var(--teal);">GEOMETRİ</span>
+            <span class="kpi-val" style="font-size:15px;" id="geoProgressVal">0 / 35</span>
+          </div>
+          <div class="kpi-bento" style="padding:8px 10px;">
+            <span class="kpi-lbl" style="color:var(--gold);">TÜRKÇE</span>
+            <span class="kpi-val" style="font-size:15px;" id="turProgressVal">0 / 73</span>
+          </div>
+        </div>
+
+        <!-- Grouped Accordion Container -->
+        <div id="topicsGroupedContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+        <!-- Custom Topic Adder -->
+        <div class="bento-card" style="padding:12px;">
+          <div class="section-header" style="margin-bottom:8px;">
+            <span class="section-title">ÖZEL KONU / BAŞLIK EKLE</span>
+          </div>
+          <div class="input-row">
+            <select id="newTopicBranch" class="select-field" style="width:112px; flex-shrink:0; padding:9px 8px; font-size:13px;">
+              <option value="matematik">Matematik</option>
+              <option value="geometri">Geometri</option>
+              <option value="turkce">Türkçe</option>
+            </select>
+            <input type="text" id="newTopicTitle" class="input-field" placeholder="Örn: Tekrar Denemesi" style="padding:9px 10px; font-size:13px;" />
+            <button type="button" id="addTopicBtn" class="btn btn-emerald btn-sm" style="flex-shrink:0;">Ekle</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SINAV & ODAK REAKTÖRÜ (CENTER POWER ORB) -->
+      <section id="tab-timer" class="tab-panel">
+        <div class="bento-card bento-emerald">
+          <div class="section-header">
+            <span class="section-title" style="color:var(--emerald-bright);">
+              <i class="led-dot"></i>
+              DGS ZAMAN REAKTÖRÜ
+            </span>
+            <span class="readout-badge gold" id="timerStateBadge">HAZIR</span>
+          </div>
+
+          <div class="reactor-stage">
+            <div class="dial-chassis" id="reactorRingBox">
+              <svg width="234" height="234" viewBox="0 0 234 234">
+                <g id="dialTickMarks"></g>
+                <circle cx="117" cy="117" r="96" fill="none" stroke="#030A08" stroke-width="12"></circle>
+                <circle id="reactorProgressCircle" cx="117" cy="117" r="96" fill="none" stroke="#10B981" stroke-width="12" stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.35s linear;"></circle>
+              </svg>
+              <div class="dial-inner-screen">
+                <div class="reactor-time tabular" id="timerDisplay">135:00</div>
+                <div class="reactor-mode-tag" id="timerModeName">TAM DGS PROVASI (135 DK)</div>
+              </div>
+            </div>
+
+            <div class="preset-grid">
+              <button type="button" class="btn btn-emerald-key btn-sm tabular" data-timer-preset="135" data-timer-label="TAM DGS PROVASI (135 DK)">135 Dk Sınav</button>
+              <button type="button" class="btn btn-ghost btn-sm tabular" data-timer-preset="65" data-timer-label="BÖLÜM ETÜDÜ (65 DK)">65 Dk Bölüm</button>
+              <button type="button" class="btn btn-ghost btn-sm tabular" data-timer-preset="25" data-timer-label="POMODORO ODAK (25 DK)">25 Dk Odak</button>
+            </div>
+
+            <div class="input-row" style="width:100%;">
+              <input type="number" id="customMinutesInput" class="input-field tabular" min="1" max="240" placeholder="Özel süre (dakika)" />
+              <button type="button" id="setCustomTimerBtn" class="btn btn-ghost btn-sm" style="flex-shrink:0;">Ayarla</button>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1.4fr 1fr 1fr; gap:8px; width:100%;">
+              <button type="button" id="timerStartPauseBtn" class="btn btn-emerald">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span id="timerStartPauseLabel">Başlat</span>
+              </button>
+              <button type="button" id="timerResetBtn" class="btn btn-ghost">Sıfırla</button>
+              <button type="button" id="timerCompleteNowBtn" class="btn btn-gold-key" title="Geçen süreyi kaydet">Kaydet</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-card">
+          <div class="section-header" style="margin-bottom:6px;">
+            <span class="section-title">SINAV STRATEJİSİ NOTU</span>
+          </div>
+          <p class="muted-note" style="line-height:1.55;">
+            DGS oturumu toplam 100 soru ve 135 dakikadır (soru başına ortalama 1.35 dakika). Tamamlanan her odak oturumu otomatik olarak günlük LED matrisine ve XP puanınıza işlenir.
+          </p>
+        </div>
+      </section>
+
+      <!-- TAB 4: DENEME & NET LABORATUVARI -->
+      <section id="tab-exams" class="tab-panel">
+        <div class="bento-card bento-emerald">
+          <div class="section-header">
+            <span class="section-title" style="color:var(--emerald-bright);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(16,185,129,0.25)" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              NET HESAPLAYICI (4 YANLIŞ 1 DOĞRU)
+            </span>
+            <span class="readout-badge gold tabular" id="penaltyRuleBadge">Ceza: 0.25x</span>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <input type="text" id="examTitleInput" class="input-field" placeholder="Deneme Adı (Örn: Türkiye Geneli Deneme 1)" />
+          </div>
+
+          <div class="net-calc-grid">
+            <!-- Sayısal Box -->
+            <div class="sub-calc-box">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:12px; font-weight:800; color:var(--emerald-bright);">SAYISAL (50)</span>
+                <span class="tabular" id="liveSayNet" style="font-size:13px; font-weight:800; color:var(--emerald-bright);">0.00 Net</span>
+              </div>
+              <div class="input-row">
+                <input type="number" id="sayCorrectInput" class="input-field tabular" min="0" max="50" placeholder="Doğru" />
+                <input type="number" id="sayWrongInput" class="input-field tabular" min="0" max="50" placeholder="Yanlış" />
+              </div>
+            </div>
+
+            <!-- Sözel Box -->
+            <div class="sub-calc-box">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:12px; font-weight:800; color:var(--gold);">SÖZEL (50)</span>
+                <span class="tabular" id="liveSozNet" style="font-size:13px; font-weight:800; color:var(--gold);">0.00 Net</span>
+              </div>
+              <div class="input-row">
+                <input type="number" id="sozCorrectInput" class="input-field tabular" min="0" max="50" placeholder="Doğru" />
+                <input type="number" id="sozWrongInput" class="input-field tabular" min="0" max="50" placeholder="Yanlış" />
+              </div>
+            </div>
+          </div>
+
+          <div class="net-preview-banner" style="margin-top:10px;">
+            <div>
+              <div style="font-size:10.5px; color:var(--text-dim); font-weight:800; letter-spacing:0.05em;">TOPLAM DGS NETİ</div>
+              <div class="tabular" id="liveTotalNet" style="font-size:25px; font-weight:900; color:var(--text-main);">0.00</div>
+            </div>
+            <button type="button" id="saveExamBtn" class="btn btn-emerald">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Denemeyi Kaydet
+            </button>
+          </div>
+        </div>
+
+        <!-- Net Progression Chart -->
+        <div class="bento-card">
+          <div class="section-header">
+            <span class="section-title">NET ARTIŞ GRAFİĞİ</span>
+            <span class="readout-badge tabular" id="bestNetLabel">En Yüksek: 0.00</span>
+          </div>
+          <div id="netChartContainer" style="width:100%; overflow:hidden;"></div>
+        </div>
+
+        <!-- Exam History List -->
+        <div class="bento-card">
+          <div class="section-header">
+            <span class="section-title">KAYITLI DENEMELER</span>
+            <span class="readout-badge tabular" id="examCountBadge">0 Deneme</span>
+          </div>
+          <div id="examHistoryList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SİSTEM & YEDEKLEME -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="bento-card">
+          <div class="section-header">
+            <span class="section-title">HEDEF VE SINAV KURALLARI</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div>
+              <label for="dailyGoalSettingInput" style="display:block; font-size:12px; font-weight:700; color:var(--text-sub); margin-bottom:6px;">Günlük Soru Hedefi</label>
+              <div class="input-row">
+                <input type="number" id="dailyGoalSettingInput" class="input-field tabular" min="10" max="1000" value="100" />
+                <button type="button" id="saveGoalSettingBtn" class="btn btn-emerald btn-sm">Güncelle</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="penaltyFactorSelect" style="display:block; font-size:12px; font-weight:700; color:var(--text-sub); margin-bottom:6px;">Yanlış Götürme Katsayısı</label>
+              <select id="penaltyFactorSelect" class="select-field">
+                <option value="0.25">0.25 (4 Yanlış 1 Doğruyu Götürür — Varsayılan)</option>
+                <option value="0.5">0.50 (2 Yanlış 1 Doğruyu Götürür)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- JSON Backup & Restore -->
+        <div class="bento-card bento-emerald">
+          <div class="section-header">
+            <span class="section-title" style="color:var(--emerald-bright);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(16,185,129,0.24)" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              YEREL VERİ YEDEKLEME (JSON)
+            </span>
+          </div>
+          <p class="muted-note" style="margin-bottom:10px;">
+            Tüm verileriniz yalnızca bu cihazın tarayıcı hafızasında tutulur. Cihaz değişikliği veya tarayıcı temizliği öncesinde verilerinizi yedekleyin.
+          </p>
+
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <button type="button" id="exportJsonClipboardBtn" class="btn btn-emerald btn-block">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              JSON Dışa Aktar (Panoya Kopyala)
+            </button>
+
+            <textarea id="jsonBackupTextarea" class="input-field tabular" rows="4" placeholder="Dışa aktarılan JSON burada görünür veya geri yüklemek istediğiniz JSON kodunu buraya yapıştırın..." style="font-size:11px; resize:vertical;"></textarea>
+
+            <button type="button" id="importJsonBtn" class="btn btn-gold-key btn-block">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 16 12 12 8 16"></polyline>
+                <line x1="12" y1="12" x2="12" y2="21"></line>
+                <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path>
+              </svg>
+              JSON İçe Aktar (Geri Yükle)
+            </button>
+          </div>
+        </div>
+
+        <!-- Demo & Reset Controls -->
+        <div class="bento-card">
+          <div class="section-header">
+            <span class="section-title">ŞABLON VE SIFIRLAMA</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button type="button" id="loadSampleDataBtn" class="btn btn-ghost btn-sm">Örnek Veri Yükle</button>
+            <button type="button" id="resetAllDataBtn" class="btn btn-danger btn-sm">Tüm Veriyi Sıfırla</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tactile Hardware Bottom Console with Center Power Orb -->
+    <nav class="bottom-dock" aria-label="Ana Konsol">
+      <button type="button" class="dock-key active" data-tab="dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="rgba(52,211,153,0.22)" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>Merkez</span>
+      </button>
+
+      <button type="button" class="dock-key" data-tab="topics">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="rgba(52,211,153,0.22)" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4" fill="none"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <span>Konular</span>
+      </button>
+
+      <!-- Center Power Orb (Odak Reactor) -->
+      <button type="button" class="orb-slot" data-tab="timer" aria-label="Odak Reaktörü">
+        <div class="center-power-orb">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14" fill="none"></polyline>
+          </svg>
+        </div>
+        <span class="orb-label">Odak</span>
+      </button>
+
+      <button type="button" class="dock-key" data-tab="exams">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="rgba(52,211,153,0.22)" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" fill="none"></polyline>
+        </svg>
+        <span>Netler</span>
+      </button>
+
+      <button type="button" class="dock-key" data-tab="settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="rgba(52,211,153,0.22)" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none"></path>
+        </svg>
+        <span>Sistem</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. SERVICE WORKER REGISTRATION (100% OFFLINE SUPPORT)
+      ========================================================= */
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      /* =========================================================
+         2. WEB AUDIO SYNTHESIZED SOUND ENGINE (TACTILE CLICK + FANFARE)
+      ========================================================= */
+      const SoundEngine = {
+        ctx: null,
+        init() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        },
+        tone(freq, duration, type = 'sine', gainVal = 0.08, delay = 0) {
+          if (!state.profile.soundEnabled) return;
+          this.init();
+          if (!this.ctx) return;
+
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        },
+        tap() {
+          // Crisp mechanical keycap switch click
+          this.tone(920, 0.032, 'triangle', 0.07, 0);
+          this.tone(420, 0.045, 'sine', 0.05, 0.012);
+        },
+        success() {
+          this.tone(523.25, 0.12, 'triangle', 0.08, 0);
+          this.tone(659.25, 0.12, 'triangle', 0.08, 0.09);
+          this.tone(783.99, 0.22, 'sine', 0.10, 0.18);
+        },
+        rankUp() {
+          this.tone(523.25, 0.16, 'triangle', 0.11, 0.00);
+          this.tone(659.25, 0.16, 'triangle', 0.11, 0.11);
+          this.tone(783.99, 0.18, 'triangle', 0.12, 0.22);
+          this.tone(1046.50, 0.55, 'sine', 0.15, 0.34);
+          this.tone(783.99, 0.50, 'sine', 0.09, 0.34);
+          this.tone(659.25, 0.50, 'sine', 0.08, 0.34);
+        },
+        timerComplete() {
+          this.tone(880, 0.16, 'sine', 0.12, 0);
+          this.tone(659.25, 0.16, 'sine', 0.10, 0.18);
+          this.tone(880, 0.16, 'sine', 0.12, 0.36);
+          this.tone(1108.73, 0.35, 'triangle', 0.13, 0.54);
+        },
+        error() {
+          this.tone(210, 0.12, 'sawtooth', 0.07, 0);
+          this.tone(175, 0.16, 'sawtooth', 0.07, 0.11);
+        }
+      };
+
+      /* =========================================================
+         3. EVOLVING RANK CRESTS (SV. 1 -> SV. 6), 138 TOPICS & BADGES
+      ========================================================= */
+      const STORAGE_KEY = 'dgs_pulse_v2';
+
+      function getRankCrestSvg(level, size = 34) {
+        if (level === 1) {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none">
+            <path d="M18 4L30 10V20C30 26.5 24.8 31 18 33C11.2 31 6 26.5 6 20V10L18 4Z" fill="rgba(16,185,129,0.22)" stroke="#34D399" stroke-width="2.2"/>
+            <polyline points="13 19 18 14 23 19" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`;
+        }
+        if (level === 2) {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none">
+            <path d="M18 4L30 10V20C30 26.5 24.8 31 18 33C11.2 31 6 26.5 6 20V10L18 4Z" fill="rgba(16,185,129,0.28)" stroke="#34D399" stroke-width="2.2"/>
+            <polyline points="13 17 18 12 23 17" stroke="#FBBF24" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="13 23 18 18 23 23" stroke="#FBBF24" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`;
+        }
+        if (level === 3) {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none">
+            <polygon points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5" fill="rgba(16,185,129,0.28)" stroke="#34D399" stroke-width="2.2"/>
+            <polyline points="12 16 18 11 24 16" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="12 21 18 16 24 21" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="12 26 18 21 24 26" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`;
+        }
+        if (level === 4) {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none">
+            <path d="M3 14L8 17V23L3 20V14Z" fill="rgba(251,191,36,0.3)" stroke="#FBBF24" stroke-width="1.8"/>
+            <path d="M33 14L28 17V23L33 20V14Z" fill="rgba(251,191,36,0.3)" stroke="#FBBF24" stroke-width="1.8"/>
+            <polygon points="18,4 29,10.5 29,25.5 18,32 7,25.5 7,10.5" fill="rgba(16,185,129,0.32)" stroke="#34D399" stroke-width="2.2"/>
+            <circle cx="18" cy="18" r="5" fill="rgba(251,191,36,0.35)" stroke="#FBBF24" stroke-width="2.2"/>
+          </svg>`;
+        }
+        if (level === 5) {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none">
+            <path d="M2 12L8 16V24L2 20V12Z" fill="rgba(251,191,36,0.35)" stroke="#FBBF24" stroke-width="1.8"/>
+            <path d="M34 12L28 16V24L34 20V12Z" fill="rgba(251,191,36,0.35)" stroke="#FBBF24" stroke-width="1.8"/>
+            <path d="M18 4L29 9.5V20C29 26 24.2 30.5 18 33C11.8 30.5 7 26 7 20V9.5L18 4Z" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2.2"/>
+            <polygon points="18,11 20.2,15.5 25,16.2 21.5,19.6 22.3,24.4 18,22.1 13.7,24.4 14.5,19.6 11,16.2 15.8,15.5" fill="#34D399" stroke="#ECFDF5" stroke-width="1.2"/>
+          </svg>`;
+        }
+        // Level 6 — DGS Komutanı Grand Crest
+        return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none">
+          <path d="M12 6L15 3L18 6L21 3L24 6" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 11L8 15V25L2 20V11Z" fill="rgba(251,191,36,0.4)" stroke="#FBBF24" stroke-width="1.8"/>
+          <path d="M34 11L28 15V25L34 20V11Z" fill="rgba(251,191,36,0.4)" stroke="#FBBF24" stroke-width="1.8"/>
+          <path d="M18 7L29 12V21C29 26.8 24.2 31 18 33.5C11.8 31 7 26.8 7 21V12L18 7Z" fill="rgba(16,185,129,0.35)" stroke="#FBBF24" stroke-width="2.4"/>
+          <polygon points="18,12 20.3,16.6 25.3,17.3 21.6,20.8 22.5,25.8 18,23.4 13.5,25.8 14.4,20.8 10.7,17.3 15.7,16.6" fill="#FBBF24" stroke="#FEF3C7" stroke-width="1.2"/>
+        </svg>`;
+      }
+
+      const RAW_CURRICULUM = [
+        { branch: 'matematik', group: 'Matematik • Sayılar ve Cebir', items: [
+          'Temel Kavramlar (Sayılar)', 'Sayı Basamakları', 'Bölme-Bölünebilme', 'OBEB-OKEK',
+          'Rasyonel Sayılar', 'Basit Eşitsizlikler', 'Mutlak Değer', 'Üslü Sayılar',
+          'Köklü Sayılar', 'Çarpanlara Ayırma', 'Oran-Orantı'
+        ]},
+        { branch: 'matematik', group: 'Matematik • Problemler', items: [
+          'Problemler', 'Sayı Problemleri', 'Kesir Problemleri', 'İşçi-Emek Problemleri',
+          'Yaş Problemleri', 'Yüzde Problemleri', 'Kar-Zarar Problemleri', 'Hız Problemleri',
+          'Karışım Problemleri', 'Hareket Problemleri'
+        ]},
+        { branch: 'matematik', group: 'Matematik • İleri Konular ve Mantık', items: [
+          'Kümeler', 'Fonksiyon', 'İşlem', 'Modüler Aritmetik',
+          'Permütasyon', 'Kombinasyon', 'Olasılık', 'Tablo ve Grafik Yorumlama', 'Sayısal Mantık'
+        ]},
+        { branch: 'geometri', group: 'Geometri • Açılar ve Üçgenler', items: [
+          'Geometrik Kavramlar', 'Açılar', 'Üçgenler', 'Üçgen Çeşitleri', 'Açıortay',
+          'Kenarortay', 'Pisagor Teoremi', 'Öklid Bağıntıları', 'Üçgende Açıortay Teoremleri',
+          'Üçgende Kenarortay Teoremleri', 'Üçgende Alan', 'Üçgende Benzerlik', 'Çokgenler ve Dörtgenler'
+        ]},
+        { branch: 'geometri', group: 'Geometri • Çokgenler', items: [
+          'Dörtgenler', 'Paralelkenar', 'Dikdörtgen', 'Kare', 'Yamuk', 'Deltoid'
+        ]},
+        { branch: 'geometri', group: 'Geometri • Çember ve Daire', items: [
+          'Çemberde Açı', 'Çemberde Uzunluk', 'Dairede Alan', 'Çemberde Benzerlik'
+        ]},
+        { branch: 'geometri', group: 'Geometri • Analitik Geometri', items: [
+          'Noktanın Analitik İncelenmesi', 'Analitik Düzlem', 'Doğrunun Denklemleri'
+        ]},
+        { branch: 'geometri', group: 'Geometri • Katı Cisimler', items: [
+          'Prizma', 'Dikdörtgenler Prizması', 'Küp', 'Silindir', 'Dönel Silindir',
+          'Piramit', 'Düzgün Piramit', 'Kesik Piramit', 'Küre'
+        ]},
+        { branch: 'turkce', group: 'Türkçe • Sözcükte Anlam', items: [
+          'Sözcüğün Anlamı', 'Gerçek Anlam', 'Mecaz Anlam', 'Terim Anlam',
+          'Soyut – Somut Anlam', 'Nitel – Nicel Anlam', 'Sözcüğün Cümleye Kattığı Anlam',
+          'Sözcüklerde Anlam İlişkileri', 'Eş anlamlı Sözcükler', 'Yakın Anlamlı Sözcükler',
+          'Karşıt Anlamlı Sözcükler', 'Eş sesli (Sesteş) Sözcükler', 'Genel – Özel İlişkili Sözcükler',
+          'Söz Sanatları', 'Benzetme (Teşbih)', 'Eğretileme (İstiare)',
+          'Ad Aktarması (Mecaz-ı Mürsel)', 'Değinmece (Kinaye)', 'Dokundurma (Tariz)',
+          'Mübalağa (Abartma)', 'Dolaylama', 'Güzel Adlandırma', 'Somutlama',
+          'Söz Öbekleri', 'Deyimler', 'Atasözleri', 'İkilemeler',
+          'Pekiştirmeler', 'Sözün Cümleye Kattığı Anlam'
+        ]},
+        { branch: 'turkce', group: 'Türkçe • Cümlede Anlam', items: [
+          'Cümlede Anlam', 'Cümlenin Yorumu', 'Cümle Vurgusu', 'Yakın Anlamlı Cümleler',
+          'Cümlenin İletisi', 'Cümle Analizi', 'Karşıt Anlamlı (Çelişen) Cümleler',
+          'Kesin Yargı', 'Cümlenin Yapısı', 'Eksiltili Cümleler', 'Cümle Tamamlama',
+          'Cümle Oluşturma', 'Cümlenin Anlamı', 'Anlamlarına Göre Cümleler',
+          'Anlatım Özelliklerine Göre Cümleler'
+        ]},
+        { branch: 'turkce', group: 'Türkçe • Anlatım Biçimleri ve Düşünceyi Geliştirme', items: [
+          'Anlatım Biçimleri', 'Öyküleyici Anlatım', 'Betimleyici Anlatım',
+          'Açıklayıcı Anlatım', 'Tartışmacı Anlatı', 'Düşünceyi Geliştirme Yolları',
+          'Benzetme', 'Tanımlama', 'Karşılaştırma', 'Örneklendirme',
+          'Tanık Gösterme (Alıntı Yapma)', 'Sayısal Verilerden Yararlanma'
+        ]},
+        { branch: 'turkce', group: 'Türkçe • Paragraf', items: [
+          'Paragraf', 'Paragrafın İçeriği', 'Paragrafta Konu', 'Paragrafta Başlık',
+          'Paragrafta Ana Düşünce', 'Paragrafta Yardımcı Düşünceler',
+          'Paragrafta Tanıtılan Kişiyle İlgili Sorular', 'Parçaya (Metne) Dayalı Sorular',
+          'Paragrafın Yapısı', 'Paragrafın Bölümleri'
+        ]},
+        { branch: 'turkce', group: 'Türkçe • Sözel Mantık', items: [
+          'Sözel Mantık', 'Çıkarım Soruları', 'Sıralama Soruları',
+          'Yer-Konum Bildiren Sorular', 'Yer-Yön Bildiren Sorular',
+          'Özne-Nesne İlişkili Sorular', 'Tablo Yorumlama Soruları'
+        ]}
+      ];
+
+      function buildDefaultTopics() {
+        const list = [];
+        let idx = 1;
+        RAW_CURRICULUM.forEach((sec) => {
+          sec.items.forEach((title) => {
+            list.push({
+              id: `dgs-${idx++}`,
+              branch: sec.branch,
+              group: sec.group,
+              title,
+              status: 0,
+              solved: 0
+            });
+          });
+        });
+        return list;
+      }
+
+      const RANKS = [
+        { level: 1, title: 'Aday Stratejist', minXp: 0, desc: 'DGS yolculuğu başladı. Temel hedeflerini oluştur.' },
+        { level: 2, title: 'Analitik Çırak', minXp: 350, desc: '350 XP barajı aşıldı. Soru çözüm ritmin oturuyor!' },
+        { level: 3, title: 'Taktik Çözücü', minXp: 900, desc: '900 XP ile orta seviye kilidi açıldı. Netlerin yükselişte!' },
+        { level: 4, title: 'Süre Hakimi', minXp: 1650, desc: '1.650 XP aşıldı. Sınav temposuna hakim olmaya başladın!' },
+        { level: 5, title: 'Net Avcısı', minXp: 2550, desc: '2.550 XP ile zirveye bir adım kaldı. İstikrarın sarsılmaz!' },
+        { level: 6, title: 'DGS Komutanı', minXp: 3500, desc: '3.500 XP maksimum rütbe! DGS arenasına tam hazırsın.' }
+      ];
+
+      const BADGES = [
+        {
+          id: 'first_step',
+          name: 'İlk Kıvılcım',
+          check: (s) => getTotalQuestions(s) >= 1 || s.exams.length >= 1,
+          svg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="rgba(251,191,36,0.28)"></polygon>'
+        },
+        {
+          id: 'q_250',
+          name: '250 Soru Barajı',
+          check: (s) => getTotalQuestions(s) >= 250,
+          svg: '<circle cx="12" cy="12" r="9" fill="rgba(251,191,36,0.22)"></circle><polyline points="9 12 11 14 15 10" fill="none"></polyline>'
+        },
+        {
+          id: 'q_1000',
+          name: '1000 Soru Ustası',
+          check: (s) => getTotalQuestions(s) >= 1000,
+          svg: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="rgba(251,191,36,0.28)"></polygon>'
+        },
+        {
+          id: 'streak_7',
+          name: '7 Gün Disiplin',
+          check: (s) => s.profile.streak >= 7,
+          svg: '<path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-3-2-5-2-8 3 2 5 6 5 10a9 9 0 1 1-18 0c0-5 4-9 9-12z" fill="rgba(251,191,36,0.28)"></path>'
+        },
+        {
+          id: 'full_exam',
+          name: '135 Dk Prova',
+          check: (s) => Object.values(s.activityLog).some((d) => (d.focusMinutes || 0) >= 135),
+          svg: '<circle cx="12" cy="12" r="10" fill="rgba(251,191,36,0.22)"></circle><polyline points="12 6 12 12 16 14" fill="none"></polyline>'
+        },
+        {
+          id: 'net_50',
+          name: '50+ Net Kulübü',
+          check: (s) => s.exams.some((e) => e.totalNet >= 50),
+          svg: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17" fill="none"></polyline><polyline points="16 7 22 7 22 13" fill="none"></polyline>'
+        },
+        {
+          id: 'net_70',
+          name: '70+ Net Eliti',
+          check: (s) => s.exams.some((e) => e.totalNet >= 70),
+          svg: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" fill="none"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" fill="none"></path><path d="M4 22h16" fill="none"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="rgba(251,191,36,0.28)"></path>'
+        },
+        {
+          id: 'topic_master',
+          name: 'Müfredat Fatihi',
+          check: (s) => s.topics.filter((t) => t.status === 2).length >= 30,
+          svg: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" fill="rgba(251,191,36,0.24)"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" fill="rgba(251,191,36,0.24)"></path>'
+        }
+      ];
+
+      /* =========================================================
+         4. DATE, STATE & RANK-UP ENGINE
+      ========================================================= */
+      function normalizeTr(str) {
+        return String(str || '').toLocaleLowerCase('tr-TR').trim();
+      }
+
+      function getTodayStr() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getOffsetDateStr(daysAgo) {
+        const d = new Date();
+        d.setDate(d.getDate() - daysAgo);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getRankForXp(xp) {
+        let current = RANKS[0];
+        let next = null;
+        for (let i = 0; i < RANKS.length; i++) {
+          if (xp >= RANKS[i].minXp) {
+            current = RANKS[i];
+            next = RANKS[i + 1] || null;
+          }
+        }
+        return { current, next, xp };
+      }
+
+      function createFreshState() {
+        return {
+          profile: {
+            xp: 0,
+            streak: 0,
+            lastActiveDate: null,
+            dailyGoal: 100,
+            penaltyFactor: 0.25,
+            soundEnabled: true
+          },
+          topics: buildDefaultTopics(),
+          exams: [],
+          activityLog: {},
+          unlockedBadges: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createFreshState();
+          const parsed = JSON.parse(raw);
+          const fresh = createFreshState();
+          return {
+            profile: Object.assign(fresh.profile, parsed.profile || {}),
+            topics: Array.isArray(parsed.topics) && parsed.topics.length ? parsed.topics : fresh.topics,
+            exams: Array.isArray(parsed.exams) ? parsed.exams : [],
+            activityLog: parsed.activityLog && typeof parsed.activityLog === 'object' ? parsed.activityLog : {},
+            unlockedBadges: Array.isArray(parsed.unlockedBadges) ? parsed.unlockedBadges : []
+          };
+        } catch (e) {
+          return createFreshState();
+        }
+      }
+
+      let state = loadState();
+      let activeBranchFilter = 'all';
+      let activeStatusFilter = 'all';
+      let topicSearchQuery = '';
+      const openGroups = new Set(['Matematik • Sayılar ve Cebir']);
+
+      function recalculateStreak() {
+        let streak = 0;
+        const today = getTodayStr();
+        const todayEntry = state.activityLog[today];
+        const hasToday = todayEntry && ((todayEntry.questions || 0) > 0 || (todayEntry.focusMinutes || 0) > 0);
+        let offset = hasToday ? 0 : 1;
+
+        while (offset < 365) {
+          const key = getOffsetDateStr(offset);
+          const item = state.activityLog[key];
+          if (item && ((item.questions || 0) > 0 || (item.focusMinutes || 0) > 0)) {
+            streak++;
+            offset++;
+          } else {
+            break;
+          }
+        }
+        state.profile.streak = streak;
+      }
+
+      function saveState() {
+        recalculateStreak();
+        checkBadges();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast('Depolama alanı sınırına ulaşıldı.', 'error');
+        }
+      }
+
+      function getTotalQuestions(s = state) {
+        return Object.values(s.activityLog).reduce((acc, item) => acc + (item.questions || 0), 0);
+      }
+
+      function getTotalFocusMinutes(s = state) {
+        return Object.values(s.activityLog).reduce((acc, item) => acc + (item.focusMinutes || 0), 0);
+      }
+
+      function checkBadges() {
+        let newlyUnlocked = null;
+        BADGES.forEach((b) => {
+          if (!state.unlockedBadges.includes(b.id) && b.check(state)) {
+            state.unlockedBadges.push(b.id);
+            newlyUnlocked = b.name;
+          }
+        });
+        if (newlyUnlocked) {
+          setTimeout(() => {
+            SoundEngine.success();
+            showToast(`Yeni Rozet Açıldı: ${newlyUnlocked}`, 'gold');
+          }, 300);
+        }
+      }
+
+      function awardXp(amount) {
+        const beforeRank = getRankForXp(state.profile.xp || 0).current;
+        state.profile.xp = Math.max(0, (state.profile.xp || 0) + amount);
+        const afterRank = getRankForXp(state.profile.xp).current;
+        if (afterRank.level > beforeRank.level) {
+          triggerRankUpCelebration(afterRank);
+        }
+      }
+
+      function logActivity(questionsDelta, minutesDelta) {
+        const today = getTodayStr();
+        if (!state.activityLog[today]) {
+          state.activityLog[today] = { questions: 0, focusMinutes: 0 };
+        }
+        const prevQ = state.activityLog[today].questions || 0;
+        state.activityLog[today].questions = Math.max(0, prevQ + questionsDelta);
+        state.activityLog[today].focusMinutes = Math.max(0, (state.activityLog[today].focusMinutes || 0) + minutesDelta);
+        state.profile.lastActiveDate = today;
+
+        if (questionsDelta > 0) {
+          awardXp(questionsDelta);
+          if (prevQ < state.profile.dailyGoal && state.activityLog[today].questions >= state.profile.dailyGoal) {
+            awardXp(50);
+            SoundEngine.success();
+            showToast('Günlük Soru Hedefi Tamamlandı! (+50 Bonus XP)', 'gold');
+          }
+        }
+        if (minutesDelta > 0) {
+          awardXp(Math.round(minutesDelta * 1.5));
+        }
+      }
+
+      /* =========================================================
+         5. RANK-UP PARTICLE CELEBRATION OVERLAY
+      ========================================================= */
+      let particleAnimId = null;
+
+      function triggerRankUpCelebration(rankObj) {
+        const overlay = document.getElementById('rankupOverlay');
+        document.getElementById('rankupCrestContainer').innerHTML = getRankCrestSvg(rankObj.level, 54);
+        document.getElementById('rankupLevelBadge').textContent = `SEVİYE ${rankObj.level}`;
+        document.getElementById('rankupTitleText').textContent = rankObj.title;
+        document.getElementById('rankupDescText').textContent = rankObj.desc;
+        overlay.classList.add('active');
+
+        SoundEngine.rankUp();
+        if (navigator.vibrate) {
+          try { navigator.vibrate([70, 40, 110, 40, 180]); } catch (e) {}
+        }
+
+        const canvas = document.getElementById('celebrationCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const colors = ['#10B981', '#34D399', '#FBBF24', '#F59E0B', '#ECFDF5'];
+        const particles = [];
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+
+        for (let i = 0; i < 110; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3 + Math.random() * 9;
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.5,
+            size: 4 + Math.random() * 6,
+            color: colors[i % colors.length],
+            alpha: 1,
+            decay: 0.008 + Math.random() * 0.01,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.2
+          });
+        }
+
+        cancelAnimationFrame(particleAnimId);
+        function step() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = 0;
+          particles.forEach((p) => {
+            if (p.alpha <= 0) return;
+            alive++;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.16;
+            p.vx *= 0.985;
+            p.rot += p.vRot;
+            p.alpha -= p.decay;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          });
+
+          if (alive > 0 && overlay.classList.contains('active')) {
+            particleAnimId = requestAnimationFrame(step);
+          }
+        }
+        step();
+      }
+
+      document.getElementById('closeRankupBtn').addEventListener('click', () => {
+        SoundEngine.tap();
+        cancelAnimationFrame(particleAnimId);
+        document.getElementById('rankupOverlay').classList.remove('active');
+      });
+
+      /* =========================================================
+         6. TOAST & BOTTOM HARDWARE DOCK NAVIGATION
+      ========================================================= */
+      let toastTimer = null;
+      function showToast(msg, variant = 'emerald') {
+        const el = document.getElementById('toastBanner');
+        el.textContent = msg;
+        el.className = 'toast show' + (variant === 'gold' ? ' gold' : variant === 'error' ? ' error' : '');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('show');
+        }, 2800);
+      }
+
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoundEngine.tap();
+          const target = btn.getAttribute('data-tab');
+          document.querySelectorAll('[data-tab]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+          const panel = document.getElementById(`tab-${target}`);
+          if (panel) panel.classList.add('active');
+          renderAll();
+        });
+      });
+
+      /* =========================================================
+         7. SOUND TOGGLE
+      ========================================================= */
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      function updateSoundButtonUI() {
+        const enabled = state.profile.soundEnabled;
+        document.getElementById('soundOnIcon').style.display = enabled ? 'block' : 'none';
+        document.getElementById('soundOffIcon').style.display = enabled ? 'none' : 'block';
+        soundToggleBtn.classList.toggle('active-emerald', enabled);
+      }
+
+      soundToggleBtn.addEventListener('click', () => {
+        state.profile.soundEnabled = !state.profile.soundEnabled;
+        saveState();
+        updateSoundButtonUI();
+        if (state.profile.soundEnabled) {
+          SoundEngine.success();
+          showToast('Ses efektleri açıldı');
+        } else {
+          showToast('Ses efektleri kapatıldı');
+        }
+      });
+
+      /* =========================================================
+         8. RENDER DASHBOARD (RANK CREST, GAUGE, LED MATRIX, BADGES)
+      ========================================================= */
+      function renderDashboard() {
+        const { current, next, xp } = getRankForXp(state.profile.xp || 0);
+        document.getElementById('headerRankLabel').textContent = `Sv. ${current.level} — ${current.title}`;
+        document.getElementById('dashboardRankTitle').textContent = `Seviye ${current.level} — ${current.title}`;
+        document.getElementById('dashboardRankCrest').innerHTML = getRankCrestSvg(current.level, 36);
+        document.getElementById('headerStreakVal').textContent = `${state.profile.streak} GÜN`;
+
+        if (next) {
+          const span = next.minXp - current.minXp;
+          const progress = Math.min(100, Math.round(((xp - current.minXp) / span) * 100));
+          document.getElementById('xpCounterTag').textContent = `${xp} / ${next.minXp} XP`;
+          document.getElementById('nextRankHint').textContent = `Sonraki rütbeye ${next.minXp - xp} XP`;
+          document.getElementById('xpProgressBar').style.width = `${progress}%`;
+        } else {
+          document.getElementById('xpCounterTag').textContent = `${xp} XP (MAKS)`;
+          document.getElementById('nextRankHint').textContent = 'En üst rütbeye ulaşıldı';
+          document.getElementById('xpProgressBar').style.width = '100%';
+        }
+
+        // Daily Question Goal Ring
+        const today = getTodayStr();
+        const todayData = state.activityLog[today] || { questions: 0, focusMinutes: 0 };
+        const goal = Math.max(1, state.profile.dailyGoal || 100);
+        const pct = Math.min(100, Math.round((todayData.questions / goal) * 100));
+        const circumference = 301.59;
+        const offset = circumference - (pct / 100) * circumference;
+
+        document.getElementById('dailyGoalRing').style.strokeDashoffset = offset.toFixed(2);
+        document.getElementById('dailyGoalRing').style.stroke = pct >= 100 ? '#FBBF24' : '#10B981';
+        document.getElementById('todayQuestionsVal').textContent = todayData.questions;
+        document.getElementById('dailyGoalTargetLabel').textContent = `/ ${goal} SORU`;
+        document.getElementById('goalPercentBadge').textContent = `%${pct}`;
+        document.getElementById('todayFocusSummary').textContent = `Bugün ${todayData.focusMinutes} dk odak süresi`;
+
+        // KPIs
+        const exams = state.exams;
+        const lastNet = exams.length ? exams[exams.length - 1].totalNet : 0;
+        const avgNet = exams.length ? exams.reduce((a, b) => a + b.totalNet, 0) / exams.length : 0;
+        document.getElementById('kpiLastNet').textContent = lastNet.toFixed(2);
+        document.getElementById('kpiAvgNet').textContent = `Ort: ${avgNet.toFixed(2)}`;
+
+        const doneTopics = state.topics.filter((t) => t.status === 2).length;
+        const totalTopics = state.topics.length || 1;
+        const topicPct = Math.round((doneTopics / totalTopics) * 100);
+        document.getElementById('kpiTopicPct').textContent = `%${topicPct}`;
+        document.getElementById('kpiTopicCount').textContent = `${doneTopics} / ${totalTopics} Konu`;
+
+        document.getElementById('kpiTotalQuestions').textContent = getTotalQuestions();
+        const totalHours = (getTotalFocusMinutes() / 60).toFixed(1);
+        document.getElementById('kpiTotalHours').textContent = `${totalHours} Saat Etüt`;
+
+        // 28-Day LED Keycap Matrix
+        const grid = document.getElementById('activityHeatmapGrid');
+        grid.innerHTML = '';
+        for (let i = 27; i >= 0; i--) {
+          const dateStr = getOffsetDateStr(i);
+          const log = state.activityLog[dateStr] || { questions: 0, focusMinutes: 0 };
+          const score = (log.questions || 0) + (log.focusMinutes || 0) * 0.8;
+          let levelClass = '';
+          if (score >= goal) levelClass = 'led-4';
+          else if (score >= goal * 0.6) levelClass = 'led-3';
+          else if (score >= goal * 0.25) levelClass = 'led-2';
+          else if (score > 0) levelClass = 'led-1';
+
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = `led-key-cell tabular ${levelClass} ${i === 0 ? 'led-today' : ''}`;
+          cell.textContent = dateStr.slice(8, 10);
+          cell.setAttribute('aria-label', `${dateStr}: ${log.questions} soru`);
+          cell.addEventListener('click', () => {
+            SoundEngine.tap();
+            document.getElementById('heatmapSelectedDetail').textContent =
+              `${dateStr.slice(5)}: ${log.questions} soru, ${log.focusMinutes} dk`;
+          });
+          grid.appendChild(cell);
+        }
+
+        // Hardware Badge Slots
+        const badgesGrid = document.getElementById('badgesGrid');
+        badgesGrid.innerHTML = '';
+        document.getElementById('badgeCountTag').textContent = `${state.unlockedBadges.length} / ${BADGES.length}`;
+        BADGES.forEach((b) => {
+          const unlocked = state.unlockedBadges.includes(b.id);
+          const item = document.createElement('div');
+          item.className = `badge-slot ${unlocked ? 'unlocked' : ''}`;
+          item.innerHTML = `
+            <svg width="22" height="22" viewBox="0 0 24 24" stroke="${unlocked ? '#FBBF24' : '#649483'}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              ${b.svg}
+            </svg>
+            <span class="badge-name">${b.name}</span>
+          `;
+          badgesGrid.appendChild(item);
+        });
+      }
+
+      // Quick Add Keycap Buttons
+      document.querySelectorAll('[data-add-q]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = parseInt(btn.getAttribute('data-add-q'), 10);
+          SoundEngine.tap();
+          logActivity(val, 0);
+          saveState();
+          renderDashboard();
+          showToast(`+${val} soru günlük kayda eklendi`);
+        });
+      });
+
+      document.getElementById('addCustomQuestionBtn').addEventListener('click', () => {
+        const input = document.getElementById('customQuestionInput');
+        const val = parseInt(input.value, 10);
+        if (!val || val <= 0) {
+          SoundEngine.error();
+          showToast('Geçerli bir soru adedi girin', 'error');
+          return;
+        }
+        SoundEngine.tap();
+        logActivity(val, 0);
+        input.value = '';
+        saveState();
+        renderDashboard();
+        showToast(`+${val} soru kaydedildi`);
+      });
+
+      /* =========================================================
+         9. RENDER & SEARCHABLE ACCORDION TOPICS (138 TOPICS)
+      ========================================================= */
+      function renderTopics() {
+        const matTopics = state.topics.filter((t) => t.branch === 'matematik');
+        const geoTopics = state.topics.filter((t) => t.branch === 'geometri');
+        const turTopics = state.topics.filter((t) => t.branch === 'turkce');
+
+        const matDone = matTopics.filter((t) => t.status === 2).length;
+        const geoDone = geoTopics.filter((t) => t.status === 2).length;
+        const turDone = turTopics.filter((t) => t.status === 2).length;
+        const totalDone = matDone + geoDone + turDone;
+        const totalAll = state.topics.length || 1;
+        const pct = Math.round((totalDone / totalAll) * 100);
+
+        document.getElementById('topicsMasteryHeader').textContent = `%${pct} Bitti (${totalDone}/${totalAll})`;
+        document.getElementById('matProgressVal').textContent = `${matDone} / ${matTopics.length}`;
+        document.getElementById('geoProgressVal').textContent = `${geoDone} / ${geoTopics.length}`;
+        document.getElementById('turProgressVal').textContent = `${turDone} / ${turTopics.length}`;
+
+        const q = normalizeTr(topicSearchQuery);
+        const container = document.getElementById('topicsGroupedContainer');
+        container.innerHTML = '';
+
+        const filtered = state.topics.filter((t) => {
+          if (activeBranchFilter !== 'all' && t.branch !== activeBranchFilter) return false;
+          if (activeStatusFilter !== 'all' && String(t.status) !== activeStatusFilter) return false;
+          if (q) {
+            const titleNorm = normalizeTr(t.title);
+            const groupNorm = normalizeTr(t.group);
+            if (!titleNorm.includes(q) && !groupNorm.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          container.innerHTML = `
+            <div class="bento-card" style="text-align:center; padding:24px 14px;">
+              <div style="font-size:14px; font-weight:800; color:var(--text-main); margin-bottom:4px;">Eşleşen konu bulunamadı</div>
+              <div class="muted-note">Arama kelimesini değiştirin veya filtreleri sıfırlayın.</div>
+            </div>
+          `;
+          return;
+        }
+
+        const groupMap = new Map();
+        filtered.forEach((t) => {
+          const gName = t.group || 'Genel Konular';
+          if (!groupMap.has(gName)) groupMap.set(gName, []);
+          groupMap.get(gName).push(t);
+        });
+
+        const autoExpand = Boolean(q) || activeStatusFilter !== 'all';
+
+        groupMap.forEach((items, groupName) => {
+          const allInGroup = state.topics.filter((t) => t.group === groupName);
+          const doneInGroup = allInGroup.filter((t) => t.status === 2).length;
+          const isOpen = autoExpand || openGroups.has(groupName);
+
+          const branchColor =
+            items[0].branch === 'matematik' ? '#34D399' :
+            items[0].branch === 'geometri' ? '#2DD4BF' : '#FBBF24';
+
+          const groupCard = document.createElement('div');
+          groupCard.className = `topic-group-card ${isOpen ? 'open' : ''}`;
+
+          const headerBtn = document.createElement('button');
+          headerBtn.type = 'button';
+          headerBtn.className = 'topic-group-header';
+          headerBtn.innerHTML = `
+            <div class="topic-group-title-wrap">
+              <div class="topic-group-name">
+                <i class="cat-dot" style="background:${branchColor}; box-shadow:0 0 6px ${branchColor};"></i>
+                <span>${escapeHtml(groupName)}</span>
+              </div>
+              <div class="topic-group-sub tabular">${items.length} başlık listeleniyor</div>
+            </div>
+            <div class="topic-group-right">
+              <span class="readout-badge tabular" style="color:${branchColor};">${doneInGroup}/${allInGroup.length}</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          `;
+
+          headerBtn.addEventListener('click', () => {
+            SoundEngine.tap();
+            if (openGroups.has(groupName)) {
+              openGroups.delete(groupName);
+              groupCard.classList.remove('open');
+            } else {
+              openGroups.add(groupName);
+              groupCard.classList.add('open');
+            }
+          });
+
+          const bodyDiv = document.createElement('div');
+          bodyDiv.className = 'topic-group-body';
+
+          items.forEach((topic) => {
+            const row = document.createElement('div');
+            row.className = `topic-item ${topic.status === 2 ? 'done' : topic.status === 1 ? 'studying' : ''}`;
+
+            let statusSvg = '<circle cx="12" cy="12" r="7" fill="none"></circle>';
+            let statusText = 'Bekliyor';
+            if (topic.status === 1) {
+              statusSvg = '<polygon points="6 4 20 12 6 20 6 4" fill="currentColor"></polygon>';
+              statusText = 'Çalışılıyor';
+            } else if (topic.status === 2) {
+              statusSvg = '<polyline points="20 6 9 17 4 12" fill="none"></polyline>';
+              statusText = 'Bitti';
+            }
+
+            row.innerHTML = `
+              <button type="button" class="topic-switch-btn" aria-label="Konu Durumu">
+                <svg width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  ${statusSvg}
+                </svg>
+              </button>
+              <div class="topic-info">
+                <div class="topic-title">${escapeHtml(topic.title)}</div>
+                <div class="topic-meta">
+                  <span>${statusText}</span>
+                  <span class="tabular">&bull; ${topic.solved || 0} Soru</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm tabular topic-add-q" style="padding:6px 9px; font-size:11px;" title="Bu konuya +15 soru ekle">+15</button>
+            `;
+
+            row.querySelector('.topic-switch-btn').addEventListener('click', () => {
+              const prev = topic.status;
+              topic.status = (topic.status + 1) % 3;
+              if (topic.status === 2 && prev !== 2) {
+                awardXp(25);
+                SoundEngine.success();
+                showToast('Konu Tamamlandı (+25 XP)');
+              } else {
+                SoundEngine.tap();
+              }
+              saveState();
+              renderTopics();
+              renderDashboard();
+            });
+
+            row.querySelector('.topic-add-q').addEventListener('click', () => {
+              topic.solved = (topic.solved || 0) + 15;
+              if (topic.status === 0) topic.status = 1;
+              SoundEngine.tap();
+              logActivity(15, 0);
+              saveState();
+              renderTopics();
+              renderDashboard();
+              showToast(`${topic.title}: +15 soru eklendi`);
+            });
+
+            bodyDiv.appendChild(row);
+          });
+
+          groupCard.appendChild(headerBtn);
+          groupCard.appendChild(bodyDiv);
+          container.appendChild(groupCard);
+        });
+      }
+
+      // Search Bar Events
+      const topicSearchInput = document.getElementById('topicSearchInput');
+      const clearTopicSearchBtn = document.getElementById('clearTopicSearchBtn');
+
+      topicSearchInput.addEventListener('input', (e) => {
+        topicSearchQuery = e.target.value;
+        clearTopicSearchBtn.classList.toggle('visible', topicSearchQuery.length > 0);
+        renderTopics();
+      });
+
+      clearTopicSearchBtn.addEventListener('click', () => {
+        SoundEngine.tap();
+        topicSearchQuery = '';
+        topicSearchInput.value = '';
+        clearTopicSearchBtn.classList.remove('visible');
+        renderTopics();
+      });
+
+      // Branch Switch Bank
+      document.querySelectorAll('[data-branch-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoundEngine.tap();
+          activeBranchFilter = btn.getAttribute('data-branch-filter');
+          document.querySelectorAll('[data-branch-filter]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderTopics();
+        });
+      });
+
+      // Status Filter Chips
+      document.querySelectorAll('[data-status-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoundEngine.tap();
+          activeStatusFilter = btn.getAttribute('data-status-filter');
+          document.querySelectorAll('[data-status-filter]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderTopics();
+        });
+      });
+
+      // Expand / Collapse All Groups
+      let allExpanded = false;
+      document.getElementById('toggleAllGroupsBtn').addEventListener('click', () => {
+        SoundEngine.tap();
+        const allGroupNames = [...new Set(state.topics.map((t) => t.group))];
+        if (!allExpanded) {
+          allGroupNames.forEach((g) => openGroups.add(g));
+          allExpanded = true;
+          document.getElementById('toggleAllGroupsBtn').textContent = 'Tümünü Daralt';
+        } else {
+          openGroups.clear();
+          allExpanded = false;
+          document.getElementById('toggleAllGroupsBtn').textContent = 'Tümünü Aç';
+        }
+        renderTopics();
+      });
+
+      // Add Custom Topic
+      document.getElementById('addTopicBtn').addEventListener('click', () => {
+        const branch = document.getElementById('newTopicBranch').value;
+        const titleInput = document.getElementById('newTopicTitle');
+        const title = titleInput.value.trim();
+        if (!title) {
+          SoundEngine.error();
+          showToast('Konu başlığı boş olamaz', 'error');
+          return;
+        }
+        const groupMap = {
+          matematik: 'Matematik • Özel Konular',
+          geometri: 'Geometri • Özel Konular',
+          turkce: 'Türkçe • Özel Konular'
+        };
+        const targetGroup = groupMap[branch];
+        state.topics.unshift({
+          id: 'custom-' + Date.now(),
+          branch,
+          group: targetGroup,
+          title,
+          status: 0,
+          solved: 0
+        });
+        openGroups.add(targetGroup);
+        titleInput.value = '';
+        SoundEngine.success();
+        saveState();
+        renderTopics();
+        showToast('Yeni konu haritaya eklendi');
+      });
+
+      /* =========================================================
+         10. EXAM NET CALCULATOR (0.25 DEFAULT PENALTY) & SVG CHART
+      ========================================================= */
+      const sayC = document.getElementById('sayCorrectInput');
+      const sayW = document.getElementById('sayWrongInput');
+      const sozC = document.getElementById('sozCorrectInput');
+      const sozW = document.getElementById('sozWrongInput');
+
+      function computeLiveNets() {
+        const penalty = Number(state.profile.penaltyFactor) || 0.25;
+        const sc = Math.max(0, Math.min(50, parseInt(sayC.value, 10) || 0));
+        const sw = Math.max(0, Math.min(50, parseInt(sayW.value, 10) || 0));
+        const zc = Math.max(0, Math.min(50, parseInt(sozC.value, 10) || 0));
+        const zw = Math.max(0, Math.min(50, parseInt(sozW.value, 10) || 0));
+
+        const sayNet = sc - sw * penalty;
+        const sozNet = zc - zw * penalty;
+        const totalNet = sayNet + sozNet;
+
+        document.getElementById('penaltyRuleBadge').textContent = `Ceza: ${penalty.toFixed(2)}x`;
+        document.getElementById('liveSayNet').textContent = `${sayNet.toFixed(2)} Net`;
+        document.getElementById('liveSozNet').textContent = `${sozNet.toFixed(2)} Net`;
+        document.getElementById('liveTotalNet').textContent = totalNet.toFixed(2);
+
+        return { sc, sw, zc, zw, sayNet, sozNet, totalNet };
+      }
+
+      [sayC, sayW, sozC, sozW].forEach((inp) => {
+        inp.addEventListener('input', computeLiveNets);
+      });
+
+      document.getElementById('saveExamBtn').addEventListener('click', () => {
+        const { sc, sw, zc, zw, sayNet, sozNet, totalNet } = computeLiveNets();
+        if (sc + sw > 50 || zc + zw > 50) {
+          SoundEngine.error();
+          showToast('Sayısal veya Sözel toplamı 50 soruyu geçemez!', 'error');
+          return;
+        }
+        if (sc + sw + zc + zw === 0) {
+          SoundEngine.error();
+          showToast('En az bir bölüm için doğru/yanlış girin', 'error');
+          return;
+        }
+
+        const titleInput = document.getElementById('examTitleInput');
+        const title = titleInput.value.trim() || `Deneme #${state.exams.length + 1}`;
+        state.exams.push({
+          id: 'ex-' + Date.now(),
+          title,
+          date: getTodayStr(),
+          sayD: sc,
+          sayY: sw,
+          sayNet: Number(sayNet.toFixed(2)),
+          sozD: zc,
+          sozY: zw,
+          sozNet: Number(sozNet.toFixed(2)),
+          totalNet: Number(totalNet.toFixed(2))
+        });
+
+        const solvedInExam = sc + sw + zc + zw;
+        logActivity(solvedInExam, 0);
+        awardXp(40);
+
+        titleInput.value = '';
+        sayC.value = '';
+        sayW.value = '';
+        sozC.value = '';
+        sozW.value = '';
+        computeLiveNets();
+
+        SoundEngine.success();
+        saveState();
+        renderExams();
+        renderDashboard();
+        showToast(`Deneme kaydedildi (${totalNet.toFixed(2)} Net • +40 XP)`);
+      });
+
+      function renderExams() {
+        computeLiveNets();
+        const exams = state.exams;
+        document.getElementById('examCountBadge').textContent = `${exams.length} Deneme`;
+        const best = exams.length ? Math.max(...exams.map((e) => e.totalNet)) : 0;
+        document.getElementById('bestNetLabel').textContent = `En Yüksek: ${best.toFixed(2)}`;
+
+        const chartBox = document.getElementById('netChartContainer');
+        if (exams.length < 2) {
+          chartBox.innerHTML = `<div class="muted-note" style="text-align:center; padding:22px 10px; background:var(--bg-well); border-radius:12px; box-shadow:inset 0 2px 5px rgba(0,0,0,0.75);">Net gelişim grafiği için en az 2 deneme kaydı ekleyin.</div>`;
+        } else {
+          const recent = exams.slice(-8);
+          const w = 360;
+          const h = 140;
+          const padX = 24;
+          const padY = 22;
+          const vals = recent.map((e) => e.totalNet);
+          const minVal = Math.min(...vals, 0);
+          const maxVal = Math.max(...vals, 10);
+          const range = Math.max(1, maxVal - minVal);
+
+          const pts = recent.map((e, idx) => {
+            const x = padX + (idx / (recent.length - 1)) * (w - padX * 2);
+            const y = h - padY - ((e.totalNet - minVal) / range) * (h - padY * 2);
+            return { x, y, net: e.totalNet };
+          });
+
+          const polyPoints = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+          const areaPoints = `${pts[0].x.toFixed(1)},${h - padY} ${polyPoints} ${pts[pts.length - 1].x.toFixed(1)},${h - padY}`;
+
+          const dotsSvg = pts
+            .map(
+              (p) => `
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#040B09" stroke="#FBBF24" stroke-width="2.5"></circle>
+              <text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" fill="#ECFDF5" font-size="10" font-weight="800" text-anchor="middle">${p.net.toFixed(1)}</text>
+            `
+            )
+            .join('');
+
+          chartBox.innerHTML = `
+            <svg viewBox="0 0 ${w} ${h}" width="100%" height="140" style="display:block; background:#040C0A; border-radius:12px; border:1px solid rgba(52,211,153,0.16);">
+              <defs>
+                <linearGradient id="netAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#10B981" stop-opacity="0.36"></stop>
+                  <stop offset="100%" stop-color="#10B981" stop-opacity="0.0"></stop>
+                </linearGradient>
+              </defs>
+              <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="rgba(52,211,153,0.16)" stroke-width="1"></line>
+              <polygon points="${areaPoints}" fill="url(#netAreaGrad)"></polygon>
+              <polyline points="${polyPoints}" fill="none" stroke="#34D399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              ${dotsSvg}
+            </svg>
+          `;
+        }
+
+        const list = document.getElementById('examHistoryList');
+        list.innerHTML = '';
+        if (!exams.length) {
+          list.innerHTML = `<div class="muted-note" style="text-align:center; padding:12px;">Henüz kayıtlı deneme bulunmuyor.</div>`;
+          return;
+        }
+
+        [...exams].reverse().forEach((ex) => {
+          const row = document.createElement('div');
+          row.className = 'exam-row';
+          row.innerHTML = `
+            <div style="min-width:0;">
+              <div style="font-size:13px; font-weight:800; color:var(--text-main);">${escapeHtml(ex.title)}</div>
+              <div class="muted-note tabular" style="font-size:11px; margin-top:2px;">
+                ${ex.date} &bull; Say: ${ex.sayNet.toFixed(2)} (${ex.sayD}D/${ex.sayY}Y) &bull; Söz: ${ex.sozNet.toFixed(2)} (${ex.sozD}D/${ex.sozY}Y)
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+              <span class="readout-badge tabular" style="font-size:13px;">${ex.totalNet.toFixed(2)}</span>
+              <button type="button" class="key-icon-btn" style="width:32px; height:32px; color:var(--rose);" aria-label="Sil">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(251,113,133,0.18)" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6" fill="none"></polyline>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                </svg>
+              </button>
+            </div>
+          `;
+          row.querySelector('button').addEventListener('click', () => {
+            state.exams = state.exams.filter((item) => item.id !== ex.id);
+            SoundEngine.tap();
+            saveState();
+            renderExams();
+            renderDashboard();
+            showToast('Deneme kaydı silindi');
+          });
+          list.appendChild(row);
+        });
+      }
+
+      /* =========================================================
+         11. MACHINED HARDWARE ROTARY DIAL TIMER (135 MIN DGS)
+      ========================================================= */
+      function buildDialTicks() {
+        const g = document.getElementById('dialTickMarks');
+        if (!g) return;
+        let ticksHtml = '';
+        for (let i = 0; i < 36; i++) {
+          const angle = i * 10;
+          const isMajor = i % 3 === 0;
+          const r1 = isMajor ? 105 : 108;
+          const r2 = 113;
+          const stroke = isMajor ? 'rgba(52,211,153,0.45)' : 'rgba(52,211,153,0.18)';
+          const width = isMajor ? 2 : 1.2;
+          ticksHtml += `<line x1="${117 + r1}" y1="117" x2="${117 + r2}" y2="117" stroke="${stroke}" stroke-width="${width}" transform="rotate(${angle} 117 117)"></line>`;
+        }
+        g.innerHTML = ticksHtml;
+      }
+      buildDialTicks();
+
+      let timerTotalSec = 135 * 60;
+      let timerRemainingSec = 135 * 60;
+      let timerRunning = false;
+      let timerInterval = null;
+      let timerModeLabel = 'TAM DGS PROVASI (135 DK)';
+
+      function updateTimerUI() {
+        const mins = Math.floor(timerRemainingSec / 60);
+        const secs = timerRemainingSec % 60;
+        document.getElementById('timerDisplay').textContent =
+          `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        document.getElementById('timerModeName').textContent = timerModeLabel;
+
+        const circumference = 603.19;
+        const ratio = timerTotalSec > 0 ? timerRemainingSec / timerTotalSec : 0;
+        const offset = circumference * (1 - ratio);
+        document.getElementById('reactorProgressCircle').style.strokeDashoffset = offset.toFixed(2);
+
+        document.getElementById('reactorRingBox').classList.toggle('running', timerRunning);
+        document.getElementById('timerStateBadge').textContent = timerRunning ? 'AKTİF' : 'HAZIR';
+        document.getElementById('timerStartPauseLabel').textContent = timerRunning ? 'Duraklat' : 'Başlat';
+      }
+
+      function setTimerPreset(minutes, label) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        timerTotalSec = minutes * 60;
+        timerRemainingSec = timerTotalSec;
+        timerModeLabel = label;
+        updateTimerUI();
+      }
+
+      function completeTimerSession(isNaturalFinish) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        const elapsedSec = timerTotalSec - timerRemainingSec;
+        const loggedMinutes = isNaturalFinish
+          ? Math.round(timerTotalSec / 60)
+          : Math.max(1, Math.round(elapsedSec / 60));
+
+        if (elapsedSec < 30 && !isNaturalFinish) {
+          SoundEngine.error();
+          showToast('Kayıt için en az 1 dakika çalışılmalıdır', 'error');
+          updateTimerUI();
+          return;
+        }
+
+        logActivity(0, loggedMinutes);
+        saveState();
+        renderDashboard();
+        timerRemainingSec = timerTotalSec;
+        updateTimerUI();
+
+        if (isNaturalFinish) {
+          SoundEngine.timerComplete();
+          showToast(`Süre Tamamlandı! ${loggedMinutes} dk işlendi`, 'gold');
+        } else {
+          SoundEngine.success();
+          showToast(`${loggedMinutes} dk odak süresi kaydedildi`);
+        }
+      }
+
+      document.querySelectorAll('[data-timer-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoundEngine.tap();
+          const mins = parseInt(btn.getAttribute('data-timer-preset'), 10);
+          const label = btn.getAttribute('data-timer-label');
+          setTimerPreset(mins, label);
+        });
+      });
+
+      document.getElementById('setCustomTimerBtn').addEventListener('click', () => {
+        const inp = document.getElementById('customMinutesInput');
+        const mins = parseInt(inp.value, 10);
+        if (!mins || mins < 1 || mins > 240) {
+          SoundEngine.error();
+          showToast('1 ile 240 dakika arası süre girin', 'error');
+          return;
+        }
+        SoundEngine.tap();
+        inp.value = '';
+        setTimerPreset(mins, `ÖZEL ODAK (${mins} DK)`);
+        showToast(`Sayaç ${mins} dakikaya ayarlandı`);
+      });
+
+      document.getElementById('timerStartPauseBtn').addEventListener('click', () => {
+        SoundEngine.tap();
+        if (timerRunning) {
+          clearInterval(timerInterval);
+          timerRunning = false;
+          updateTimerUI();
+        } else {
+          timerRunning = true;
+          updateTimerUI();
+          timerInterval = setInterval(() => {
+            if (timerRemainingSec > 0) {
+              timerRemainingSec--;
+              updateTimerUI();
+            } else {
+              completeTimerSession(true);
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById('timerResetBtn').addEventListener('click', () => {
+        SoundEngine.tap();
+        clearInterval(timerInterval);
+        timerRunning = false;
+        timerRemainingSec = timerTotalSec;
+        updateTimerUI();
+      });
+
+      document.getElementById('timerCompleteNowBtn').addEventListener('click', () => {
+        completeTimerSession(false);
+      });
+
+      /* =========================================================
+         12. SETTINGS, JSON BACKUP/RESTORE & SAMPLE DATA
+      ========================================================= */
+      function renderSettings() {
+        document.getElementById('dailyGoalSettingInput').value = state.profile.dailyGoal || 100;
+        document.getElementById('penaltyFactorSelect').value = String(state.profile.penaltyFactor || 0.25);
+      }
+
+      document.getElementById('saveGoalSettingBtn').addEventListener('click', () => {
+        const val = parseInt(document.getElementById('dailyGoalSettingInput').value, 10);
+        if (!val || val < 10) {
+          SoundEngine.error();
+          showToast('En az 10 soru hedefi belirleyin', 'error');
+          return;
+        }
+        state.profile.dailyGoal = val;
+        SoundEngine.success();
+        saveState();
+        renderDashboard();
+        showToast(`Günlük hedef ${val} soru olarak güncellendi`);
+      });
+
+      document.getElementById('penaltyFactorSelect').addEventListener('change', (e) => {
+        state.profile.penaltyFactor = parseFloat(e.target.value) || 0.25;
+        SoundEngine.tap();
+        saveState();
+        computeLiveNets();
+        showToast(`Yanlış katsayısı ${state.profile.penaltyFactor.toFixed(2)}x ayarlandı`);
+      });
+
+      document.getElementById('exportJsonClipboardBtn').addEventListener('click', async () => {
+        const jsonStr = JSON.stringify(state, null, 2);
+        const ta = document.getElementById('jsonBackupTextarea');
+        ta.value = jsonStr;
+        SoundEngine.success();
+        try {
+          await navigator.clipboard.writeText(jsonStr);
+          showToast('JSON yedeği panoya kopyalandı!');
+        } catch (err) {
+          ta.select();
+          document.execCommand('copy');
+          showToast('JSON metni kutuya aktarıldı ve seçildi');
+        }
+      });
+
+      document.getElementById('importJsonBtn').addEventListener('click', () => {
+        const raw = document.getElementById('jsonBackupTextarea').value.trim();
+        if (!raw) {
+          SoundEngine.error();
+          showToast('Önce yedek JSON verisini yapıştırın', 'error');
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed.profile || !Array.isArray(parsed.topics)) {
+            throw new Error('Geçersiz format');
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          state = loadState();
+          saveState();
+          renderAll();
+          SoundEngine.success();
+          showToast('Yedek başarıyla geri yüklendi!');
+        } catch (e) {
+          SoundEngine.error();
+          showToast('Hatalı JSON formatı! Veri yüklenemedi.', 'error');
+        }
+      });
+
+      document.getElementById('loadSampleDataBtn').addEventListener('click', () => {
+        const sample = createFreshState();
+        sample.profile.xp = 940;
+        sample.profile.dailyGoal = 100;
+        sample.profile.penaltyFactor = 0.25;
+
+        sample.topics[0].status = 2; sample.topics[0].solved = 120;
+        sample.topics[1].status = 2; sample.topics[1].solved = 95;
+        sample.topics[2].status = 2; sample.topics[2].solved = 80;
+        sample.topics[3].status = 1; sample.topics[3].solved = 45;
+        sample.topics[30].status = 2; sample.topics[30].solved = 60;
+        sample.topics[32].status = 1; sample.topics[32].solved = 50;
+        sample.topics[65].status = 2; sample.topics[65].solved = 110;
+        sample.topics[66].status = 1; sample.topics[66].solved = 60;
+
+        for (let i = 0; i < 7; i++) {
+          sample.activityLog[getOffsetDateStr(i)] = {
+            questions: 75 + i * 12,
+            focusMinutes: i === 2 ? 135 : 50 + i * 10
+          };
+        }
+
+        sample.exams = [
+          { id: 'ex-s1', title: 'Başlangıç Seviye Deneme 1', date: getOffsetDateStr(10), sayD: 26, sayY: 8, sayNet: 24.0, sozD: 34, sozY: 8, sozNet: 32.0, totalNet: 56.0 },
+          { id: 'ex-s2', title: 'Türkiye Geneli Prova 2', date: getOffsetDateStr(5), sayD: 31, sayY: 8, sayNet: 29.0, sozD: 37, sozY: 4, sozNet: 36.0, totalNet: 65.0 },
+          { id: 'ex-s3', title: 'Kurumsal Deneme 3', date: getTodayStr(), sayD: 35, sayY: 4, sayNet: 34.0, sozD: 40, sozY: 4, sozNet: 39.0, totalNet: 73.0 }
+        ];
+
+        state = sample;
+        saveState();
+        renderAll();
+        SoundEngine.success();
+        showToast('Örnek DGS çalışma verileri yüklendi');
+      });
+
+      document.getElementById('resetAllDataBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = createFreshState();
+        saveState();
+        renderAll();
+        SoundEngine.tap();
+        showToast('Tüm veriler sıfırlandı');
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* =========================================================
+         13. INITIAL RENDER BOOTSTRAP
+      ========================================================= */
+      function renderAll() {
+        updateSoundButtonUI();
+        renderDashboard();
+        renderTopics();
+        renderExams();
+        updateTimerUI();
+        renderSettings();
+      }
+
+      saveState();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

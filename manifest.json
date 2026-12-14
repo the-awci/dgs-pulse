@@ -1,0 +1,18 @@
+{
+  "name": "DGS PULSE — Kişisel Sınav & Net Koçu",
+  "short_name": "DGS PULSE",
+  "description": "%100 Çevrimdışı Kişisel DGS Sınav ve Net Koçu",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#040B09",
+  "theme_color": "#040B09",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./assets/emblem.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
