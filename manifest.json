@@ -3,10 +3,10 @@
   "short_name": "DGS PULSE",
   "description": "%100 Çevrimdışı Kişisel DGS Sınav ve Net Koçu",
   "start_url": "./index.html",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#040B09",
   "theme_color": "#040B09",
-  "orientation": "portrait",
+  "orientation": "any",
   "icons": [
     {
       "src": "./assets/icon-192.png",
